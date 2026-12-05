@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fixText, splitLong, toBlocks, toChunks, type Line } from '../src/book/clean'
+import { dropBackMatter, dropFrontMatter, fixText, splitLong, toBlocks, toChunks, type Block, type Line } from '../src/book/clean'
 
 // Synthetic page: body text at size 10, left margin 90, right edge 400.
 const L = (text: string, o: Partial<Line> = {}): Line => ({ text, x: 90, right: 400, y: 0, size: 10, ...o })
@@ -46,5 +46,36 @@ describe('book cleanup', () => {
     const parts = splitLong(Array(10).fill(sentence).join(' '), 20)
     expect(parts.length).toBe(4)
     expect(parts.every((p) => p.endsWith('.') && p.split(' ').length <= 21)).toBe(true)
+  })
+})
+
+describe('dropFrontMatter', () => {
+  it('skips the title and contents pages and starts at the first chapter with prose', () => {
+    const prose = (n: number): Block => ({ para: Array(n).fill('word').join(' ') })
+    const blocks: Block[] = [
+      { heading: 'A Book', level: 1 }, prose(12),
+      { heading: 'Contents', level: 1 }, prose(20),
+      { heading: 'Introduction', level: 1 }, prose(600), { heading: 'A section', level: 2 }, prose(600),
+      { heading: 'Chapter 2', level: 1 }, prose(50),
+    ]
+    const out = dropFrontMatter(blocks)
+    expect(out[0]).toEqual({ heading: 'Introduction', level: 1 })
+    expect(out).toHaveLength(6)
+  })
+  it('keeps everything when no chapter is long enough', () => {
+    const blocks: Block[] = [{ heading: 'Short', level: 1 }, { para: 'a b c' }]
+    expect(dropFrontMatter(blocks)).toEqual(blocks)
+  })
+})
+
+describe('dropBackMatter', () => {
+  const line = (text: string): Line => ({ text, x: 0, right: 100, y: 0, size: 8 })
+  it('cuts at the first page in the back half whose running head is NOTES or INDEX', () => {
+    const pages = [[line('STORIES 1')], [line('STORIES 2')], [line('STORIES 3')], [line('276 NOTES')], [line('INDEX 290')]]
+    expect(dropBackMatter(pages)).toHaveLength(3)
+  })
+  it('leaves a book without back matter alone', () => {
+    const pages = [[line('A 1')], [line('A 2')]]
+    expect(dropBackMatter(pages)).toBe(pages)
   })
 })

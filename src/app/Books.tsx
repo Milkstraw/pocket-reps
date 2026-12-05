@@ -48,9 +48,9 @@ export function Books({ onBack, onOpen }: { onBack: () => void; onOpen: (id: str
             onClick={async () => { if (confirm(`Remove "${b.title}" from this phone? Your place in it is lost; cards you made stay.`)) { await removeBook(b.id); void refresh() } }}>×</button>
         </div>
       ))}
-      {books && !books.length && <p className="row-meta">No books yet. Import a PDF that has real text (not scanned images). It stays on this phone and is split into 2-minute parts.</p>}
-      <input ref={file} type="file" accept="application/pdf,.pdf" hidden onChange={(e) => void pick(e.target.files?.[0])} />
-      <button className="btn primary wide" disabled={!!busy} onClick={() => file.current?.click()}>{busy ?? 'Import a PDF'}</button>
+      {books && !books.length && <p className="row-meta">No books yet. Import a book file made on your computer, or a PDF that has real text (not scanned images). It stays on this phone, split into 2-minute parts.</p>}
+      <input ref={file} type="file" accept="application/pdf,.pdf,application/json,.json" hidden onChange={(e) => void pick(e.target.files?.[0])} />
+      <button className="btn primary wide" disabled={!!busy} onClick={() => file.current?.click()}>{busy ?? 'Import a book or PDF'}</button>
       {error && <div className="verdict miss" role="alert">{error}</div>}
     </div>
   )

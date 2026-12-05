@@ -3,3 +3,6 @@ dist
 dev-dist
 .netlify
 Wil's FDE Study Plan.md
+
+# Converted books (copyrighted text, never commit)
+*.pocketbook.json
