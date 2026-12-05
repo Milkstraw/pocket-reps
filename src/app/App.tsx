@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { manifest } from '../content/loader'
-import { store } from '../db/store'
+import { finishSession, store } from '../db/store'
 import type { SessionKind } from '../srs/queue'
 import { Home } from './Home'
 import { Session, type SessionResult } from './Session'
@@ -16,7 +16,7 @@ export function App() {
   useEffect(() => { document.documentElement.dataset.pairing = pairing }, [pairing])
 
   if (screen.name === 'session')
-    return <Session kind={screen.kind} onDone={(r) => (r.empty || !r.reviewed && !r.lessonTitle ? home() : setScreen({ name: 'summary', r }))} />
+    return <Session kind={screen.kind} onDone={(r) => (r.empty || !r.reviewed && !r.lessonTitle ? home() : setScreen({ name: 'summary', r: { ...r, badges: finishSession(r) } }))} />
   if (screen.name === 'summary') return <Summary r={screen.r} onDone={home} />
   return <Home onStart={(kind) => setScreen({ name: 'session', kind })} />
 }

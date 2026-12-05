@@ -114,6 +114,36 @@ mark { background: var(--hit); color: var(--hit-text); padding: 0 4px; }
 .session-btn .title { font-size: 24px; text-transform: uppercase; }
 .session-btn .sub { font-weight: 700; font-size: 14px; opacity: 0.85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 
+/* Game: level bar, streak, goal ring, badges */
+.home .block { padding: 14px 16px; }
+.level-head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.player-row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+.streak { display: flex; align-items: center; gap: 10px; }
+.streak .stat-num { margin: 0; }
+.flame path { fill: var(--surface); stroke: var(--line); stroke-width: 2; stroke-linejoin: round; }
+.flame.lit path { fill: var(--hit); }
+.goal { display: flex; align-items: center; gap: 10px; }
+.ring {
+  width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--line);
+  background: conic-gradient(var(--hit) var(--pct), var(--surface) 0);
+  display: grid; place-items: center;
+}
+.ring span {
+  width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface);
+  display: grid; place-items: center; font-weight: 900; font-size: 11px; letter-spacing: 0.02em;
+}
+.stat-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.levelup { width: 100%; }
+.badges { width: 100%; display: grid; gap: 10px; text-align: left; }
+.badge { display: flex; align-items: center; gap: 12px; }
+.badge-icon {
+  flex: none; width: 52px; height: 52px; display: grid; place-items: center;
+  background: var(--hit); color: var(--hit-text); border: 2px solid var(--line); box-shadow: var(--shadow);
+  font-weight: 900; font-size: 13px; letter-spacing: 0.02em;
+}
+.badge-name { font-weight: 900; text-transform: uppercase; font-size: 15px; }
+.badge-desc { font-size: 14px; color: var(--muted); }
+
 /* Session */
 .session { gap: 14px; }
 .topbar { display: flex; align-items: center; gap: 12px; }

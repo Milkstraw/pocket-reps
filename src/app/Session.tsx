@@ -4,25 +4,32 @@ import { LessonView } from '../components/LessonView'
 import { answer, markRead, startSession, store } from '../db/store'
 import type { SessionKind } from '../srs/queue'
 import type { Grade } from '../srs/scheduler'
+import type { Badge } from '../game/game'
 
-export type SessionResult = { kind: SessionKind; reviewed: number; correct: number; bestCombo: number; lessonTitle?: string; empty?: boolean }
+export type SessionResult = {
+  kind: SessionKind; reviewed: number; correct: number; bestCombo: number; xp: number; xpBefore: number
+  lessonTitle?: string; empty?: boolean; badges?: Badge[]
+}
 
 export function Session({ kind, onDone }: { kind: SessionKind; onDone: (r: SessionResult) => void }) {
   const [{ queue, lesson }] = useState(() => startSession(kind))
   const [q, setQ] = useState(queue)
   const [i, setI] = useState(0)
   const [inLesson, setInLesson] = useState(!!lesson)
-  const [s, setS] = useState({ reviewed: 0, correct: 0, combo: 0, bestCombo: 0 })
+  const [xpBefore] = useState(() => store.game.xp)
+  const [s, setS] = useState({ reviewed: 0, correct: 0, combo: 0, bestCombo: 0, xp: 0 })
   const shownAt = useRef(Date.now())
-  const result = (x = s) => ({ kind, reviewed: x.reviewed, correct: x.correct, bestCombo: x.bestCombo, lessonTitle: lesson?.title })
+  const result = (x = s): SessionResult => ({ kind, reviewed: x.reviewed, correct: x.correct, bestCombo: x.bestCombo, xp: x.xp, xpBefore,
+    lessonTitle: lesson && store.reads.has(lesson.id) ? lesson.title : undefined })
 
   if (!q.length && !lesson) return <Empty kind={kind} onDone={() => onDone({ ...result(), empty: true })} />
 
   if (inLesson && lesson) {
     const finish = () => {
-      void markRead(lesson.id)
+      const next = { ...s, xp: s.xp + markRead(lesson.id) }
+      setS(next)
       shownAt.current = Date.now()
-      q.length ? setInLesson(false) : onDone(result())
+      q.length ? setInLesson(false) : onDone(result(next))
     }
     return (
       <div className="screen session">
@@ -34,11 +41,11 @@ export function Session({ kind, onDone }: { kind: SessionKind; onDone: (r: Sessi
 
   const grade = (g: Grade) => {
     const id = q[i]
-    void answer(id, g, Date.now() - shownAt.current)
-    shownAt.current = Date.now()
     const ok = g === 'good' || g === 'easy'
     const combo = g === 'again' ? 0 : ok ? s.combo + 1 : s.combo
-    const next = { reviewed: s.reviewed + 1, correct: s.correct + (g === 'again' ? 0 : 1), combo, bestCombo: Math.max(s.bestCombo, combo) }
+    const xp = answer(id, g, Date.now() - shownAt.current, combo)
+    shownAt.current = Date.now()
+    const next = { reviewed: s.reviewed + 1, correct: s.correct + (g === 'again' ? 0 : 1), combo, bestCombo: Math.max(s.bestCombo, combo), xp: s.xp + xp }
     const nq = g === 'again' ? [...q, id] : q // Again comes back later in this session
     setS(next)
     if (i + 1 >= nq.length) return onDone(result(next))

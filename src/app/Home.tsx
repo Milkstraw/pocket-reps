@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { manifest } from '../content/loader'
-import { dueCount, newLeftToday, nextLesson, store } from '../db/store'
+import { Flame, GoalRing, LevelBar } from '../components/Game'
+import { dueCount, goalDoneToday, newLeftToday, nextLesson, store } from '../db/store'
 import type { SessionKind } from '../srs/queue'
 import { getTheme, setTheme, type Theme } from '../theme'
 
@@ -13,6 +14,7 @@ export function Home({ onStart }: { onStart: (k: SessionKind) => void }) {
   const due = dueCount()
   const fresh = newLeftToday()
   const lesson = nextLesson()
+  const goal = goalDoneToday()
   const [theme, setT] = useState(getTheme)
   const cycleTheme = () => { setTheme(NEXT[theme]); setT(NEXT[theme]) }
 
@@ -22,6 +24,23 @@ export function Home({ onStart }: { onStart: (k: SessionKind) => void }) {
         <div className="label">Pocket Reps</div>
         <button className="btn theme-btn" onClick={cycleTheme} aria-label={`Theme: ${theme}. Tap to change.`}>{theme}</button>
       </header>
+
+      <section className="block player" aria-label="Level and streak">
+        <LevelBar xp={store.game.xp} />
+        <div className="player-row">
+          <div className="streak">
+            <Flame lit={goal} />
+            <div>
+              <div className="stat-num">{store.game.streak}</div>
+              <div className="label">Day streak{store.game.freezes ? ` · ${store.game.freezes} ${store.game.freezes === 1 ? 'freeze' : 'freezes'}` : ''}</div>
+            </div>
+          </div>
+          <div className="goal">
+            <GoalRing cards={store.reviewsToday} done={goal} />
+            <div className="label">Daily goal</div>
+          </div>
+        </div>
+      </section>
 
       <section className="block phase">
         <div className="label">Current phase Â· {phase.dates}</div>
