@@ -237,6 +237,10 @@ mark { background: var(--hit); color: var(--hit-text); padding: 0 4px; }
 .md > :last-child { margin-bottom: 0; }
 .lesson .md { font-size: 17px; }
 .lesson .md h2 { font-weight: 900; font-size: 18px; text-transform: uppercase; margin: 22px 0 8px; }
+.lesson .md table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 12px 0; }
+.lesson .md th, .lesson .md td { text-align: left; vertical-align: top; padding: 7px 8px 7px 0; border-bottom: 1.5px solid var(--line); }
+.lesson .md th { font-size: 12px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; border-bottom-width: 2px; }
+.lesson .md blockquote { margin: 12px 0; padding: 4px 0 4px 14px; border-left: 4px solid var(--hit); }
 
 .type-form { display: grid; gap: 8px; margin-top: 12px; }
 .type-form input {

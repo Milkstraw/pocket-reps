@@ -32,3 +32,11 @@ describe('starter content amounts (spec 4.5)', () => {
     expect(contentLessons.filter((l) => l.topic === slug).length).toBeGreaterThanOrEqual(2)
   })
 })
+
+describe('starter content amounts, phases 2-5 (spec 4.5)', () => {
+  const later = manifest.phases.filter((p) => !['warm-up', 'phase-1'].includes(p.id))
+  it.each(later.flatMap((p) => p.topics.map((t) => [p.id, t.slug])))('%s/%s has 15+ cards and 1+ lesson', (_, slug) => {
+    expect(contentCards.filter((c) => c.topic === slug).length).toBeGreaterThanOrEqual(15)
+    expect(contentLessons.filter((l) => l.topic === slug).length).toBeGreaterThanOrEqual(1)
+  })
+})
