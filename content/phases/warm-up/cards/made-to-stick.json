@@ -1,0 +1,631 @@
+[
+ {
+  "id": "wu-mts-001",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 1,
+  "type": "basic",
+  "front": "*Made to Stick*: what does **SUCCESs** stand for?",
+  "back": "Simple, Unexpected, Concrete, Credible, Emotional, Stories. The six traits that sticky ideas tend to share.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-002",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 1,
+  "type": "basic",
+  "front": "What's the **curse of knowledge**?",
+  "back": "Once you know something, it's hard to imagine not knowing it. So experts explain in abstractions that make sense only to other experts.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-003",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "multiple-choice",
+  "front": "In the tappers-and-listeners study, tappers expected listeners to name about half the songs. How many did listeners get?",
+  "choices": [
+   "About half",
+   "About 1 in 4",
+   "About 1 in 40",
+   "None at all"
+  ],
+  "answer": "About 1 in 40",
+  "back": "The tapper hears the melody in their head; the listener hears knocking. That gap is the curse of knowledge.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-004",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 1,
+  "type": "cloze",
+  "front": "The tappers heard the {{c1::melody}} in their heads; the listeners heard only knocking.",
+  "back": "Your audience never hears the tune you hear. Translate it.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-005",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "The curse of knowledge can't be unlearned. What's the practical fix?",
+  "back": "Transform the message using the six traits: find the core, make it concrete, and test it on someone who doesn't know what you know.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-006",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "Why do urban legends spread so well?",
+  "back": "They hit nearly every trait: a concrete, unexpected story with strong emotion and enough detail (\"a friend of a friend\") to feel credible.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-007",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 1,
+  "type": "basic",
+  "front": "What's **commander's intent**?",
+  "back": "A plain statement of the goal: what must be true when the mission is over. When the plan breaks, people can still act in the right direction.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-008",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 1,
+  "type": "cloze",
+  "front": "Southwest Airlines boiled its strategy down to being THE {{c1::low-fare}} airline.",
+  "back": "With that core, anyone can decide whether a change (say, a fancier meal) fits: does it keep fares lowest?",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-009",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "What's the **inverted pyramid**, and what's **burying the lead**?",
+  "back": "The inverted pyramid puts the most important point first, so the story survives being cut. Burying the lead hides the point under background.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-010",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "multiple-choice",
+  "front": "In *Made to Stick* terms, what is a simple idea?",
+  "choices": [
+   "A short idea, even if shallow",
+   "An idea anyone could have",
+   "A core idea that is both compact and deep",
+   "An idea with no numbers in it"
+  ],
+  "answer": "A core idea that is both compact and deep",
+  "back": "Short isn't enough. Proverbs are the model: few words, lots of guidance.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-011",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "What's **decision paralysis**, and how does a clear core help?",
+  "back": "Too many options or too much uncertainty freezes people. A stated priority settles the tradeoff so they can act.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-012",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "How does a **generative analogy** like Disney's \"cast members\" work?",
+  "back": "It borrows a role people already understand (actors on stage), which tells employees how to act in situations no rule covers.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-013",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 1,
+  "type": "basic",
+  "front": "What two jobs does the Unexpected trait do?",
+  "back": "Surprise **gets** attention by breaking a pattern; curiosity **keeps** attention by opening a gap people want closed.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-014",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "What's Loewenstein's **gap theory** of curiosity?",
+  "back": "Curiosity comes from noticing a gap in what we know. The gap is uncomfortable, so we want it filled. Open the gap before you fill it.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-015",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "cloze",
+  "front": "Gimmicky surprise gets attention for the {{c1::gimmick}}. Break the pattern on your {{c2::core message}} instead.",
+  "back": "Surprise should point at the idea you want remembered.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-016",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "multiple-choice",
+  "front": "Why do the Nordstrom service stories work better than saying \"we give great service\"?",
+  "choices": [
+   "They mention a famous brand",
+   "They show specific, surprising acts that define what great service means",
+   "They're funny",
+   "They include statistics"
+  ],
+  "answer": "They show specific, surprising acts that define what great service means",
+  "back": "\"Great service\" is a phrase everyone tunes out. Gift-wrapping something bought at another store is not.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-017",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "The journalism-teacher lesson: students list the facts of a faculty meeting in order. What's the real lead?",
+  "back": "What it means for the reader: no school next Thursday. Finding the unexpected angle is finding the point.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-018",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "Name two ways to open a curiosity gap at the start of a talk or demo.",
+  "back": "Pose a puzzle the audience didn't know they had, or have them commit to a guess before you reveal the answer.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-019",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 1,
+  "type": "type-answer",
+  "front": "Name the theory (one word): memories are held by many small hooks, so ideas with more sensory detail stick better. The ___ theory of memory.",
+  "answer": "Velcro",
+  "back": "Concrete ideas have more hooks (images, sounds, feelings) than abstract ones.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-020",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "How did Boeing make the 727's design goal concrete?",
+  "back": "Seat 131 passengers, fly nonstop Miami to New York, and land on one specific short runway at LaGuardia. Every engineer could check their work against it.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-021",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 1,
+  "type": "multiple-choice",
+  "front": "Which goal is the most concrete?",
+  "choices": [
+   "Maximize stakeholder value",
+   "Improve the customer experience",
+   "Approve every complete draw request within one business day",
+   "Be best-in-class at draws"
+  ],
+  "answer": "Approve every complete draw request within one business day",
+  "back": "You can check it against a single draw. The others mean whatever the reader wants.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-022",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "cloze",
+  "front": "Concrete examples let people with different expertise {{c1::coordinate}} around one shared picture.",
+  "back": "Designers talk in specs and the shop floor talks in parts. A concrete example is the common language.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-023",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 1,
+  "type": "basic",
+  "front": "Why have fables like \"sour grapes\" lasted for centuries?",
+  "back": "They hang an abstract lesson on a concrete image anyone can picture.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-024",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "Make it concrete: rewrite \"faster approvals\" for a draw-review tool.",
+  "back": "For example: \"A draw submitted Monday morning is approved by Monday afternoon.\" Swap the adjective for an example someone could check.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-025",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "What's the **Sinatra Test**?",
+  "back": "One example so hard that it proves you can handle anything easier, as in \"if I can make it there, I'll make it anywhere.\"",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-026",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "What's a **testable credential**?",
+  "back": "A claim the audience can check for themselves, like asking voters whether they're better off than four years ago.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-027",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "What's a **human-scale** statistic?",
+  "back": "A big number translated into something people can picture or feel, such as minutes saved per day instead of a yearly total.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-028",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "cloze",
+  "front": "Vivid, specific {{c1::details}} make a claim feel true, even details that don't bear on the main point.",
+  "back": "Accurate specifics signal that the speaker knows the subject.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-029",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "What's an **anti-authority**?",
+  "back": "Someone believed because of lived experience, not credentials, like a former smoker in an anti-smoking campaign.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-030",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 3,
+  "type": "basic",
+  "front": "Why did the researchers who showed that bacteria cause ulcers struggle to be believed?",
+  "back": "The idea was surprising and they lacked authority: not famous, not at a top institution. One of them eventually infected himself to prove it.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-031",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "What did the charity study about one girl versus statistics find?",
+  "back": "People gave more than twice as much for one identifiable girl. Adding statistics to her story reduced giving.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-032",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "cloze",
+  "front": "Putting people in an {{c1::analytical}} frame of mind reduces how much they feel, and how much they give.",
+  "back": "Lead with one person. Save the totals.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-033",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "What's **semantic stretch**?",
+  "back": "Overused emotional words lose their punch. \"Unique\" once meant one of a kind. Fix it by attaching the word to something fresh, or picking a new one.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-034",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "multiple-choice",
+  "front": "Texas cut highway litter mainly by appealing to what?",
+  "choices": [
+   "Fines",
+   "Self-interest",
+   "Identity: proud Texans don't trash Texas",
+   "Environmental statistics"
+  ],
+  "answer": "Identity: proud Texans don't trash Texas",
+  "back": "People act on who they think they are, not only on what they get.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-035",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "Self-interest isn't only about money. What else moves people, per *Made to Stick*?",
+  "back": "Identity: what someone like me does. An Army cook who saw his real job as boosting morale ran a famous mess hall.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-036",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "Make it emotional: \"The tool saves the team 40 hours a month.\"",
+  "back": "Tell one person's version: \"Maria won't spend Friday night re-keying inspection notes.\" One person is felt; a total is not.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-037",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 1,
+  "type": "basic",
+  "front": "What two things do stories give listeners?",
+  "back": "**Simulation** (knowledge of how to act) and **inspiration** (motivation to act).",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-038",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 1,
+  "type": "cloze",
+  "front": "Stories work like {{c1::flight simulators}} for the mind: hearing one is rehearsing it.",
+  "back": "That's why workplace war stories teach more than rules do.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-039",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 1,
+  "type": "multiple-choice",
+  "front": "Which is **not** one of the three inspiring plots in *Made to Stick*?",
+  "choices": [
+   "Challenge",
+   "Connection",
+   "Creativity",
+   "Conflict"
+  ],
+  "answer": "Conflict",
+  "back": "Challenge (overcome the odds), Connection (bridge a gap between people), Creativity (solve a puzzle a new way).",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-040",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "Why did the story of the student who lost weight eating Subway beat ads about grams of fat?",
+  "back": "It was concrete, unexpected, credible and emotional all at once, and it was found, not invented.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-041",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "What's a **springboard story**?",
+  "back": "From Stephen Denning at the World Bank: a short true story that lets listeners see how their own problem could change. They fill in their own details.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-042",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "Where do good stories for your tool come from?",
+  "back": "Spot them, don't invent them: the draw that was caught, the inspector who stopped retyping notes. Collect them as you ship.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-043",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 3,
+  "type": "basic",
+  "front": "Map the traits to what they get you from an audience.",
+  "back": "Unexpected: attention. Concrete: understanding and memory. Credible: belief. Emotional: caring. Stories: action. Simple: the core that all of it carries.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-044",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 2,
+  "type": "basic",
+  "front": "Write a commander's intent for a draw-review tool.",
+  "back": "For example: \"No draw is approved without being checked against the budget and the latest inspection.\" One sentence that lets anyone decide.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ },
+ {
+  "id": "wu-mts-045",
+  "phase": "warm-up",
+  "topic": "made-to-stick",
+  "difficulty": 1,
+  "type": "type-answer",
+  "front": "Type the six-letter acronym (with the lowercase s) for the traits of sticky ideas.",
+  "answer": "SUCCESs",
+  "back": "Simple, Unexpected, Concrete, Credible, Emotional, Stories.",
+  "source": {
+   "title": "Made to Stick, Chip and Dan Heath",
+   "url": "https://heathbrothers.com/"
+  }
+ }
+]

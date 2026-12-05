@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { award, cardXp, daysBetween, goalMet, levelFor, levelXp, meetGoal, newGame, recordSession, settle } from '../src/game/game'
+import type { Card } from '../src/content/schema'
+import {
+  award, bossCards, bossPassed, bossUnlocked, cardXp, daysBetween, focusXp, goalCards, goalMet, levelFor, levelXp, meetGoal, minWeekOn,
+  newGame, recordSession, settle, startMinWeek, weekOf,
+} from '../src/game/game'
 
 describe('XP', () => {
   it('pays 5 per review, 10 when correct', () => {
@@ -87,5 +91,62 @@ describe('badges', () => {
     const t = { reviews: 0, lessons: 0 }
     expect(award({ ...newGame(), created: 24 }, t, 'd')[1]).toEqual([])
     expect(award({ ...newGame(), created: 25 }, t, 'd')[1].map((b) => b.id)).toEqual(['card-smith'])
+  })
+})
+
+describe('focused time', () => {
+  it('pays 2 XP a minute, capped at 240 a day', () => {
+    expect(focusXp(0, 30)).toBe(60)
+    expect(focusXp(100, 30)).toBe(40) // 200 -> 240
+    expect(focusXp(120, 30)).toBe(0)
+  })
+  it('weeks start on Monday', () => {
+    expect(weekOf('2026-12-13')).toBe('2026-12-07') // Sunday
+    expect(weekOf('2026-12-07')).toBe('2026-12-07') // Monday
+    expect(weekOf('2026-12-09')).toBe('2026-12-07')
+  })
+  it('Night Owl at 10 late sessions', () => {
+    expect(award({ ...newGame(), nightOwl: 10 }, { reviews: 0, lessons: 0 }, 'd')[1].map((b) => b.id)).toEqual(['night-owl'])
+  })
+})
+
+describe('minimum-week mode', () => {
+  it('halves the card goal for 7 days, then ends', () => {
+    const g = startMinWeek(newGame(), '2026-12-07')
+    expect(goalCards(g, '2026-12-07')).toBe(5)
+    expect(goalCards(g, '2026-12-13')).toBe(5)
+    expect(minWeekOn(g, '2026-12-14')).toBe(false)
+    expect(goalCards(g, '2026-12-14')).toBe(10)
+    expect(goalMet(5, 0, goalCards(g, '2026-12-08'))).toBe(true)
+  })
+})
+
+describe('boss quiz', () => {
+  const cards = Array.from({ length: 60 }, (_, i): Card =>
+    ({ id: `c${i}`, phase: 'warm-up', topic: 't', type: 'basic', front: 'q', back: 'a', difficulty: ((i % 3) + 1) as 1 | 2 | 3 }))
+  it('unlocks at 70% of cards seen', () => {
+    expect(bossUnlocked(69, 100)).toBe(false)
+    expect(bossUnlocked(70, 100)).toBe(true)
+    expect(bossUnlocked(0, 0)).toBe(false)
+  })
+  it('passes at 80%', () => {
+    expect(bossPassed(15, 20)).toBe(false)
+    expect(bossPassed(16, 20)).toBe(true)
+  })
+  it('draws 20 distinct cards, weighted toward harder ones', () => {
+    let seed = 1
+    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+    const counts = [0, 0, 0, 0]
+    for (let k = 0; k < 200; k++) {
+      const q = bossCards(cards, rand)
+      expect(new Set(q.map((c) => c.id)).size).toBe(20)
+      for (const c of q) counts[c.difficulty]++
+    }
+    expect(counts[3]).toBeGreaterThan(counts[2])
+    expect(counts[2]).toBeGreaterThan(counts[1])
+  })
+  it('Gatekeeper and Shipped It per phase', () => {
+    const g = { ...newGame(), gates: { 'phase-1': { bossPassed: '2027-03-01', shipped: '2027-03-02' } } }
+    expect(award(g, { reviews: 0, lessons: 0 }, 'd')[1].map((b) => b.id).sort()).toEqual(['gatekeeper-phase-1', 'shipped-phase-1'])
   })
 })

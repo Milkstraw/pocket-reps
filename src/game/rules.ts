@@ -13,5 +13,8 @@ export const rules = {
   dailyGoal: { cards: 10, lessons: 1 }, // either one meets the goal
   freezes: { every: 7, max: 2 }, // earn one per 7-day streak, hold at most 2
   levelsPerRank: 5,
+  focus: { xpPerMinute: 2, xpCapPerDay: 240, floorHours: 3, targetHours: 5, nightOwlHour: 20 },
+  boss: { size: 20, passPct: 80, unlockPct: 70, retakeHours: 24, xp: 500 },
+  minWeek: { days: 7, goalFactor: 0.5 }, // minimum-week mode halves the daily card goal for 7 days
   ranks: ['Script Kid', 'Committer', 'Builder', 'Shipper', 'Integrator', 'Forward Deployed'],
 } as const

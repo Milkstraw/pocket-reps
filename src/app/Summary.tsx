@@ -1,5 +1,5 @@
 import { BadgeRow } from '../components/Game'
-import { goalDoneToday, store } from '../db/store'
+import { goalDoneToday, store, todayGoalCards } from '../db/store'
 import { levelFor } from '../game/game'
 import { rules } from '../game/rules'
 import type { SessionResult } from './Session'
@@ -8,7 +8,7 @@ export function Summary({ r, onDone }: { r: SessionResult; onDone: () => void })
   const acc = r.reviewed ? Math.round((r.correct / r.reviewed) * 100) : 0
   const before = levelFor(r.xpBefore), after = levelFor(store.game.xp)
   const goal = goalDoneToday()
-  const toGoal = Math.max(0, rules.dailyGoal.cards - store.reviewsToday)
+  const toGoal = Math.max(0, todayGoalCards() - store.reviewsToday)
   return (
     <div className="screen center summary">
       <div className="label">Session done</div>

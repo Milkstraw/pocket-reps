@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { manifest } from '../content/loader'
 import { Flame, GoalRing, LevelBar } from '../components/Game'
-import { dueCount, goalDoneToday, newLeftToday, nextLesson, store } from '../db/store'
+import { checkInDue, dueCount, goalDoneToday, newLeftToday, nextLesson, store, todayGoalCards } from '../db/store'
 import type { SessionKind } from '../srs/queue'
 import { getTheme, setTheme, type Theme } from '../theme'
 
 const NEXT: Record<Theme, Theme> = { system: 'light', light: 'dark', dark: 'system' }
 
-export function Home({ onStart, onLibrary, onAdd }: { onStart: (k: SessionKind) => void; onLibrary: () => void; onAdd: () => void }) {
+export function Home({ onStart, onLibrary, onBooks, onPlan, onCheckIn, onAdd }: {
+  onStart: (k: SessionKind) => void; onLibrary: () => void; onBooks: () => void; onPlan: () => void; onCheckIn: () => void; onAdd: () => void
+}) {
   const phase = manifest.phases.find((p) => p.id === store.currentPhase)!
   const phaseCards = store.cards.filter((c) => c.phase === phase.id)
   const started = phaseCards.filter((c) => store.states.has(c.id)).length
@@ -25,6 +27,12 @@ export function Home({ onStart, onLibrary, onAdd }: { onStart: (k: SessionKind) 
         <button className="btn theme-btn" onClick={cycleTheme} aria-label={`Theme: ${theme}. Tap to change.`}>{theme}</button>
       </header>
 
+      {checkInDue() && (
+        <button className="btn primary banner" onClick={onCheckIn}>
+          <span className="label">Sunday check-in</span><span className="sub">Three questions, 10 minutes. Plan the week's study nights.</span>
+        </button>
+      )}
+
       <section className="block player" aria-label="Level and streak">
         <LevelBar xp={store.game.xp} />
         <div className="player-row">
@@ -36,7 +44,7 @@ export function Home({ onStart, onLibrary, onAdd }: { onStart: (k: SessionKind) 
             </div>
           </div>
           <div className="goal">
-            <GoalRing cards={store.reviewsToday} done={goal} />
+            <GoalRing cards={store.reviewsToday} goal={todayGoalCards()} done={goal} />
             <div className="label">Daily goal</div>
           </div>
         </div>
@@ -51,6 +59,8 @@ export function Home({ onStart, onLibrary, onAdd }: { onStart: (k: SessionKind) 
 
       <nav className="tools">
         <button className="btn grow" onClick={onLibrary}>Library</button>
+        <button className="btn grow" onClick={onBooks}>Books</button>
+        <button className="btn grow" onClick={onPlan}>Plan</button>
         <button className="btn grow" onClick={onAdd}>+ Card</button>
       </nav>
 

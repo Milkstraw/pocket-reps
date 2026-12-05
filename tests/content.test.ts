@@ -27,8 +27,8 @@ describe('content', () => {
 
 describe('starter content amounts (spec 4.5)', () => {
   const starter = manifest.phases.filter((p) => p.id === 'warm-up' || p.id === 'phase-1')
-  it.each(starter.flatMap((p) => p.topics.map((t) => [p.id, t.slug])))('%s/%s has 30+ cards and 2 lessons', (_, slug) => {
+  it.each(starter.flatMap((p) => p.topics.map((t) => [p.id, t.slug])))('%s/%s has 30+ cards and 2+ lessons', (_, slug) => {
     expect(contentCards.filter((c) => c.topic === slug).length).toBeGreaterThanOrEqual(30)
-    expect(contentLessons.filter((l) => l.topic === slug).length).toBe(2)
+    expect(contentLessons.filter((l) => l.topic === slug).length).toBeGreaterThanOrEqual(2)
   })
 })

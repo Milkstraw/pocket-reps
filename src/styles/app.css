@@ -184,6 +184,37 @@ mark { background: var(--hit); color: var(--hit-text); padding: 0 4px; }
 .segmented { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .segmented .btn { padding: 10px 4px; font-size: 14px; box-shadow: none; }
 
+.book-row { display: flex; gap: 10px; align-items: stretch; }
+.btn.small-icon { font-size: 24px; min-width: 48px; box-shadow: var(--shadow); }
+.book-text p { margin: 0 0 14px; font-size: 18px; line-height: 1.6; font-weight: 500; }
+.reader .topbar .btn.small { box-shadow: none; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.tools .btn { padding: 12px 8px; font-size: 15px; }
+
+/* Plan: focus, check-in, gates */
+.banner { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 12px 16px; }
+.banner .sub { font-weight: 700; font-size: 14px; }
+.week-bar { position: relative; margin-top: 8px; }
+.floor-mark { position: absolute; top: -6px; bottom: -6px; width: 3px; background: var(--line); }
+.inline-actions { display: flex; gap: 10px; margin-top: 14px; }
+.gate h2 { margin: 0; }
+.gate-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 2px solid var(--line); }
+.gate-row.column { flex-direction: column; align-items: stretch; }
+.gate-row .row-meta { margin-top: 2px; }
+.gate-later { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 2px; border-bottom: 2px solid var(--line); font-weight: 700; }
+.gate-later .row-meta { margin: 0; }
+.is-cleared { opacity: 0.85; }
+.toggle { display: flex; gap: 12px; align-items: flex-start; font-weight: 700; cursor: pointer; }
+.toggle input { flex: none; width: 26px; height: 26px; margin: 0; accent-color: var(--hit); border: 2px solid var(--line); }
+.center-block { display: grid; gap: 12px; justify-items: center; text-align: center; }
+.timer { font-variant-numeric: tabular-nums; }
+.log-row { display: grid; gap: 2px; padding: 8px 12px; font-weight: 700; font-size: 15px; }
+.log-row .row-meta { margin: 0; }
+.field-pair > .btn { align-self: end; }
+.boss-label { white-space: nowrap; }
+.tools { gap: 8px; }
+.tools .btn { padding: 12px 4px; font-size: 14px; }
+
 /* Session */
 .session { gap: 14px; }
 .topbar { display: flex; align-items: center; gap: 12px; }

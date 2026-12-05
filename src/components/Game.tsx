@@ -26,8 +26,7 @@ export function Flame({ lit }: { lit: boolean }) {
 }
 
 /** Daily goal: cards toward the goal, or done if a lesson was read. */
-export function GoalRing({ cards, done }: { cards: number; done: boolean }) {
-  const goal = rules.dailyGoal.cards
+export function GoalRing({ cards, goal, done }: { cards: number; goal: number; done: boolean }) {
   const pct = done ? 100 : Math.min(100, (cards / goal) * 100)
   return (
     <div className="ring" style={{ '--pct': `${pct}%` } as React.CSSProperties} role="img" aria-label={done ? 'Daily goal met' : `${cards} of ${goal} cards toward today's goal`}>

@@ -23,11 +23,14 @@ export type Lesson = {
   minutes: number
   links?: { title: string; url: string }[]
   relatedCards?: string[]
+  /** A study lesson for a book chapter: the reader offers it at that chapter. `title` matches the imported file name loosely. */
+  book?: { title: string; chapter: string }
   body: string
 }
 
 export type Topic = { slug: string; name: string }
-export type Phase = { id: PhaseId; name: string; dates: string; pairing: string; topics: Topic[] }
+/** `gate`: the real-world deliverable that, with the boss quiz, clears the phase. */
+export type Phase = { id: PhaseId; name: string; dates: string; pairing: string; gate: string; topics: Topic[] }
 export type Manifest = { version: number; phases: Phase[] }
 
 const TYPES: CardType[] = ['basic', 'cloze', 'multiple-choice', 'type-answer']

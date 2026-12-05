@@ -22,6 +22,10 @@ See [SPEC.md](SPEC.md) for the full design.
 
 New cards come from the current phase, 10 per day. Reviews are scheduled with FSRS (`ts-fsrs`), wrapped in `src/srs/scheduler.ts`.
 
+## Books
+
+**Books → Import a PDF** reads a PDF that has a real text layer, on the phone, and turns it into short parts with your place saved. The book's text is stored on that device only. It never goes in this repo or on the website. Importing needs a connection once, to load the PDF reader. Study lessons can point at a book chapter with `book: { title, chapter }` in their frontmatter; the reader offers them at the end of that chapter.
+
 ## Develop
 
 ```bash

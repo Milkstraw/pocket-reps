@@ -8,7 +8,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['apple-touch-icon.png', 'favicon.svg'],
-      workbox: { globPatterns: ['**/*.{js,css,html,woff2,png,svg}'] },
+      // pdf.js loads only when importing a book, which needs a connection anyway
+      workbox: { globPatterns: ['**/*.{js,css,html,woff2,png,svg}'], globIgnores: ['**/pdf-*.js'] },
       manifest: {
         name: 'Pocket Reps',
         short_name: 'Pocket Reps',
