@@ -32,7 +32,7 @@ export function Home({ onStart }: { onStart: (k: SessionKind) => void }) {
             <Flame lit={goal} />
             <div>
               <div className="stat-num">{store.game.streak}</div>
-              <div className="label">Day streak{store.game.freezes ? ` · ${store.game.freezes} ${store.game.freezes === 1 ? 'freeze' : 'freezes'}` : ''}</div>
+              <div className="label">Day streak{store.game.freezes ? ` Â· ${store.game.freezes} ${store.game.freezes === 1 ? 'freeze' : 'freezes'}` : ''}</div>
             </div>
           </div>
           <div className="goal">
