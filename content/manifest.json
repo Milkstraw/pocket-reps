@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "phases": [
+    { "id": "warm-up", "name": "Warm-up", "dates": "Dec 2026", "pairing": "caution", "topics": [
+      { "slug": "learning-habits", "name": "Learning habits" },
+      { "slug": "fde-role", "name": "What an FDE does" },
+      { "slug": "adoption", "name": "Getting people to adopt tools" }
+    ] },
+    { "id": "phase-1", "name": "Engineering foundations", "dates": "Jan–Mar 2027", "pairing": "concrete", "topics": [
+      { "slug": "shell", "name": "Shell" },
+      { "slug": "git", "name": "Git" },
+      { "slug": "python", "name": "Python fundamentals" },
+      { "slug": "pytest", "name": "Testing with pytest" },
+      { "slug": "sql", "name": "SQL" },
+      { "slug": "debugging", "name": "Debugging and logging" }
+    ] },
+    { "id": "phase-2", "name": "Real applications", "dates": "Apr–Jun 2027", "pairing": "mint", "topics": [
+      { "slug": "typescript", "name": "TypeScript" },
+      { "slug": "http-apis", "name": "HTTP and REST APIs" },
+      { "slug": "fastapi", "name": "FastAPI" },
+      { "slug": "databases-auth", "name": "Databases and auth" },
+      { "slug": "deployment", "name": "Deployment" }
+    ] },
+    { "id": "phase-3", "name": "Applied AI and cloud", "dates": "Jul–Sep 2027", "pairing": "pool", "topics": [
+      { "slug": "llm-fundamentals", "name": "LLM fundamentals" },
+      { "slug": "prompting", "name": "Prompting" },
+      { "slug": "rag", "name": "RAG" },
+      { "slug": "agents-mcp", "name": "Agents, tool use, and MCP" },
+      { "slug": "evals", "name": "Evals" },
+      { "slug": "aws", "name": "AWS basics" }
+    ] },
+    { "id": "phase-4", "name": "Do the job before the title", "dates": "Oct–Dec 2027", "pairing": "peach", "topics": [
+      { "slug": "discovery", "name": "Discovery interviews" },
+      { "slug": "adoption-change", "name": "Adoption and change" },
+      { "slug": "case-studies", "name": "Case-study writing" },
+      { "slug": "measuring-impact", "name": "Measuring impact" }
+    ] },
+    { "id": "phase-5", "name": "The jump", "dates": "Jan–Jun 2028", "pairing": "lilac", "topics": [
+      { "slug": "system-design", "name": "System design" },
+      { "slug": "customer-scenarios", "name": "Customer-scenario interviews" },
+      { "slug": "job-search", "name": "The FDE job search" }
+    ] }
+  ]
+}

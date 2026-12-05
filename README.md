@@ -1,0 +1,45 @@
+# Pocket Reps
+
+A flashcard and short-lesson app for an 18-month study plan toward a forward-deployed engineer role. It installs to an iPhone home screen, works offline, and is sized for 1-, 5-, and 15-minute gaps.
+
+See [SPEC.md](SPEC.md) for the full design.
+
+## Use it on an iPhone
+
+1. Open the site in **Safari**.
+2. Tap Share → **Add to Home Screen**.
+3. Always open it from the home-screen icon.
+
+**Storage note:** a home-screen web app on iPhone keeps its own storage, separate from Safari. Progress made in Safari won't show up in the installed app, and the other way around. Everything is stored on the device only, so use Export (coming in milestone 7) regularly for backups.
+
+## Sessions
+
+| Button | Length | What you get |
+| --- | --- | --- |
+| Quick | ~1 min | Up to 5 due cards, no new cards |
+| Break | ~5 min | Up to 20 cards: due first, then new |
+| Deep | ~15 min | The next unread lesson, then its cards, then due and new cards (up to 50) |
+
+New cards come from the current phase, 10 per day. Reviews are scheduled with FSRS (`ts-fsrs`), wrapped in `src/srs/scheduler.ts`.
+
+## Develop
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test           # Vitest: scheduler, queues, day boundary, content validation
+npm run build      # type-check and build to dist/
+npm run icons      # regenerate PNG icons from scripts/icons.mjs
+```
+
+## Content
+
+Cards and lessons live in `content/phases/<phase>/cards/*.json` and `lessons/*.md` (schemas in `src/content/schema.ts`). They load into IndexedDB on launch and re-sync automatically whenever any content file changes. Syncing never touches review history or cards you create in the app.
+
+`npm test` validates every card and lesson, checks ids are unique, and checks every `relatedCards` id exists.
+
+All content is original writing. Keep it free of real borrower data and company-confidential details: this repo is public.
+
+## Stack
+
+Vite, React, TypeScript, `vite-plugin-pwa`, Dexie (IndexedDB), `ts-fsrs`, `marked`. Styling is plain CSS in `src/styles/app.css`, following the AI Consulting Co. design system with an added dark mode. Hosted on Netlify.

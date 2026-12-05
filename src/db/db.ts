@@ -1,0 +1,34 @@
+import Dexie, { type Table } from 'dexie'
+import type { Card, Lesson } from '../content/schema'
+import type { Grade, SrsState } from '../srs/scheduler'
+
+export type ReviewLog = { id?: number; cardId: string; rating: Grade; reviewedAt: Date; elapsedMs: number; wasNew: boolean }
+export type LessonRead = { lessonId: string; readAt: Date }
+export type Meta = { key: string; value: unknown }
+
+class PocketDB extends Dexie {
+  cards!: Table<Card, string>
+  lessons!: Table<Lesson, string>
+  states!: Table<SrsState, string>
+  reviews!: Table<ReviewLog, number>
+  reads!: Table<LessonRead, string>
+  meta!: Table<Meta, string>
+  constructor() {
+    super('pocket-reps')
+    this.version(1).stores({
+      cards: 'id, phase, topic',
+      lessons: 'id, phase, topic',
+      states: 'cardId, due',
+      reviews: '++id, cardId, reviewedAt',
+      reads: 'lessonId',
+      meta: 'key',
+    })
+  }
+}
+
+export const db = new PocketDB()
+
+export async function getMeta<T>(key: string, fallback: T): Promise<T> {
+  return ((await db.meta.get(key))?.value as T) ?? fallback
+}
+export const setMeta = (key: string, value: unknown) => db.meta.put({ key, value })
