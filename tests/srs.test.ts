@@ -62,6 +62,14 @@ describe('session queue', () => {
     const lesson = { id: 'l', phase: 'warm-up' as const, topic: 'b', title: 't', minutes: 3, body: 'x', relatedCards: ['b2'] }
     expect(buildQueue('deep', { ...base, states: new Map(), lesson })[0]).toBe('b2')
   })
+  it('pinned cards come first among new cards, from any phase, once each', () => {
+    const ids = newCandidates({ ...base, states: new Map(), pinned: ['p1', 'b2'] }).map((c) => c.id)
+    expect(ids).toEqual(['p1', 'b2', 'a1', 'b1', 'a2', 'a3'])
+  })
+  it('a pinned card already seen is skipped', () => {
+    const states = new Map([['b2', review(newState('b2', t0), 'good', t0)]])
+    expect(newCandidates({ ...base, states, pinned: ['b2'] })[0].id).toBe('a1')
+  })
   it('a not-yet-due card is excluded', () => {
     const s = review(newState('a1', t0), 'good', t0)
     expect(isDue(s, t0)).toBe(false)

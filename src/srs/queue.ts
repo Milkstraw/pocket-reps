@@ -12,6 +12,7 @@ type Input = {
   phaseOrder: PhaseId[]
   currentPhase: PhaseId
   lesson?: Lesson
+  pinned?: string[] // added via Make it stick or Add card: first in line for new cards
 }
 
 /** Card ids for a session: lesson cards first (deep), then due oldest-first, then new. */
@@ -38,14 +39,16 @@ export function buildQueue(kind: SessionKind, i: Input): string[] {
   return [...out]
 }
 
-/** Unseen cards from the current phase, then earlier phases; topics interleaved round-robin. */
-export function newCandidates(i: Pick<Input, 'cards' | 'states' | 'phaseOrder' | 'currentPhase'>): Card[] {
+/** Pinned unseen cards, then unseen cards from the current phase, then earlier phases; topics interleaved round-robin. */
+export function newCandidates(i: Pick<Input, 'cards' | 'states' | 'phaseOrder' | 'currentPhase' | 'pinned'>): Card[] {
   const cur = i.phaseOrder.indexOf(i.currentPhase)
   const phases = [i.currentPhase, ...i.phaseOrder.slice(0, cur)]
-  const out: Card[] = []
+  const byId = new Map(i.cards.map((c) => [c.id, c]))
+  const out: Card[] = (i.pinned ?? []).map((id) => byId.get(id)!).filter((c) => c && isNew(i.states.get(c.id)))
+  const pinned = new Set(out.map((c) => c.id))
   for (const p of phases) {
     const byTopic = new Map<string, Card[]>()
-    for (const c of i.cards) if (c.phase === p && isNew(i.states.get(c.id))) byTopic.set(c.topic, [...(byTopic.get(c.topic) ?? []), c])
+    for (const c of i.cards) if (c.phase === p && !pinned.has(c.id) && isNew(i.states.get(c.id))) byTopic.set(c.topic, [...(byTopic.get(c.topic) ?? []), c])
     const lists = [...byTopic.values()]
     for (let k = 0; lists.some((l) => k < l.length); k++) for (const l of lists) if (k < l.length) out.push(l[k])
   }

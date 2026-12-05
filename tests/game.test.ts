@@ -83,4 +83,9 @@ describe('badges', () => {
     const g = recordSession(newGame(), { kind: 'break', reviewed: 12, correct: 11, bestCombo: 9 }, new Date(2026, 11, 7, 12))
     expect(g.perfect).toBe(0)
   })
+  it('Card Smith at 25 created cards', () => {
+    const t = { reviews: 0, lessons: 0 }
+    expect(award({ ...newGame(), created: 24 }, t, 'd')[1]).toEqual([])
+    expect(award({ ...newGame(), created: 25 }, t, 'd')[1].map((b) => b.id)).toEqual(['card-smith'])
+  })
 })

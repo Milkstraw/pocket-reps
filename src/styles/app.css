@@ -144,6 +144,46 @@ mark { background: var(--hit); color: var(--hit-text); padding: 0 4px; }
 .badge-name { font-weight: 900; text-transform: uppercase; font-size: 15px; }
 .badge-desc { font-size: 14px; color: var(--muted); }
 
+/* Library, topic, add card */
+.tools { display: flex; gap: 14px; }
+.screen-head { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.library { gap: 18px; }
+.library h2 { font-weight: 900; text-transform: uppercase; font-size: 20px; line-height: 1.1; margin: 2px 0 10px; }
+.rows { display: grid; gap: 10px; }
+.btn.row { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 12px 16px; }
+.row-title { font-size: 17px; }
+.row-meta { font-weight: 600; font-size: 14px; color: var(--muted); margin-top: 6px; }
+.btn.row .row-meta { margin-top: 0; }
+.section-label { margin-bottom: 8px; }
+.section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.section-head .section-label { margin: 0; }
+.btn.small { min-height: 40px; padding: 8px 14px; font-size: 14px; }
+.card-list { display: grid; gap: 8px; }
+.card-row { background: var(--surface); border: 2px solid var(--line); }
+.card-row summary { display: flex; gap: 10px; justify-content: space-between; align-items: flex-start; padding: 10px 12px; cursor: pointer; list-style: none; font-weight: 600; font-size: 15px; }
+.card-row summary::-webkit-details-marker { display: none; }
+.card-row summary .md { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.card-row-back { border-top: 2px solid var(--line); padding: 10px 12px; font-size: 15px; display: grid; gap: 8px; }
+.chip { flex: none; font-weight: 900; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; border: 2px solid var(--line); padding: 1px 6px; }
+.chip.due { background: var(--hit); color: var(--hit-text); }
+.chip.mastered { background: var(--ok); color: var(--ink); }
+.stick ul { padding-left: 18px; }
+.stick li .md p { margin: 0 0 6px; }
+.stick .btn { margin-top: 10px; }
+.stick-note { font-weight: 700; font-size: 15px; margin: 10px 0 0; }
+.add-form { display: grid; gap: 14px; }
+.field { display: grid; gap: 6px; }
+.field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field input, .field select, .field textarea {
+  font: 600 16px/1.35 var(--font); padding: 10px 12px; min-height: 48px; width: 100%;
+  border: 2px solid var(--line); border-radius: 0; background: var(--surface); color: var(--text);
+}
+.field select { appearance: none; }
+.field input, .field textarea { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+.field :focus { outline: 3px solid var(--hit); outline-offset: 0; }
+.segmented { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.segmented .btn { padding: 10px 4px; font-size: 14px; box-shadow: none; }
+
 /* Session */
 .session { gap: 14px; }
 .topbar { display: flex; align-items: center; gap: 12px; }

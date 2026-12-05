@@ -6,7 +6,7 @@ import { dayKey, dayStart } from '../game/day'
 import { award, cardXp, goalMet, meetGoal, newGame, recordSession, settle, type Badge, type GameState } from '../game/game'
 import { rules } from '../game/rules'
 import { buildQueue, type SessionKind } from '../srs/queue'
-import { isNew, newState, review, type Grade, type SrsState } from '../srs/scheduler'
+import { isMastered, isNew, newState, review, type Grade, type SrsState } from '../srs/scheduler'
 import { db, getMeta, setMeta } from './db'
 
 export const phaseOrder = manifest.phases.map((p) => p.id)
@@ -24,12 +24,13 @@ export const store = {
   totalReviews: 0,
   newTodayKey: '',
   game: newGame(),
+  pinned: [] as string[],
 }
 
 export async function boot() {
   await syncContent()
   const today = dayStart()
-  const [cards, lessons, states, reads, phase, todays, totalReviews, game] = await Promise.all([
+  const [cards, lessons, states, reads, phase, todays, totalReviews, game, pinned] = await Promise.all([
     db.cards.toArray(),
     db.lessons.toArray(),
     db.states.toArray(),
@@ -38,6 +39,7 @@ export async function boot() {
     db.reviews.where('reviewedAt').aboveOrEqual(today).toArray(),
     db.reviews.count(),
     getMeta<GameState>('game', newGame()),
+    getMeta<string[]>('pinned', []),
   ])
   Object.assign(store, {
     cards,
@@ -52,6 +54,7 @@ export async function boot() {
     totalReviews,
     newTodayKey: dayKey(),
     game: settle({ ...newGame(), ...game }, dayKey()),
+    pinned,
   })
   void saveGame()
 }
@@ -78,7 +81,7 @@ export function startSession(kind: SessionKind) {
   const lesson = kind === 'deep' ? nextLesson() : undefined
   const queue = buildQueue(kind, {
     cards: store.cards, states: store.states, now: new Date(), newLeftToday: newLeftToday(),
-    phaseOrder, currentPhase: store.currentPhase, lesson,
+    phaseOrder, currentPhase: store.currentPhase, lesson, pinned: store.pinned,
   }).filter((id) => store.byId.has(id))
   return { queue, lesson }
 }
@@ -125,8 +128,47 @@ export const goalDoneToday = () => (rollDay(), store.game.goalDay === dayKey())
 
 /** Count a finished session and return any badges it earned. */
 export function finishSession(r: { kind: string; reviewed: number; correct: number; bestCombo: number }): Badge[] {
-  const [g, fresh] = award(recordSession(store.game, r, new Date()), { reviews: store.totalReviews, lessons: store.reads.size }, dayKey())
+  store.game = recordSession(store.game, r, new Date())
+  return checkBadges()
+}
+
+function checkBadges(): Badge[] {
+  const [g, fresh] = award(store.game, { reviews: store.totalReviews, lessons: store.reads.size }, dayKey())
   store.game = g
   void saveGame()
   return fresh
+}
+
+/** Put unseen cards first in line for new cards. Returns how many were added. */
+export function pin(ids: string[]): number {
+  const add = ids.filter((id) => isNew(store.states.get(id)) && !store.pinned.includes(id))
+  store.pinned = [...store.pinned.filter((id) => isNew(store.states.get(id))), ...add]
+  setMeta('pinned', store.pinned).catch((e) => console.error('save pinned failed', e))
+  return add.length
+}
+export const isPinned = (id: string) => store.pinned.includes(id)
+
+/** Save a card made in the app; it goes first in line. Returns XP and any badges earned. */
+export async function addCard(c: Card): Promise<{ xp: number; badges: Badge[] }> {
+  await db.cards.put(c)
+  store.cards.push(c)
+  store.byId.set(c.id, c)
+  pin([c.id])
+  store.game = { ...store.game, created: store.game.created + 1 }
+  const xp = gain(rules.xp.cardCreated)
+  return { xp, badges: checkBadges() }
+}
+
+export type CardStatus = 'new' | 'due' | 'learning' | 'mastered'
+export function cardStatus(id: string, now = new Date()): CardStatus {
+  const s = store.states.get(id)
+  if (isNew(s)) return 'new'
+  if (s!.due <= now) return 'due'
+  return isMastered(s) ? 'mastered' : 'learning'
+}
+
+/** Share of a topic's cards with stability above 21 days, 0-100. */
+export function mastery(phase: PhaseId, topic: string) {
+  const cards = store.cards.filter((c) => c.phase === phase && c.topic === topic)
+  return cards.length ? Math.round((cards.filter((c) => isMastered(store.states.get(c.id))).length / cards.length) * 100) : 0
 }

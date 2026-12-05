@@ -42,7 +42,7 @@ export function validateCard(c: Card, m: Manifest): string[] {
   else if (!phase.topics.some((t) => t.slug === c.topic)) e.push(`unknown topic ${c.topic}`)
   if (!TYPES.includes(c.type)) e.push(`bad type ${c.type}`)
   if (!c.front?.trim()) e.push('empty front')
-  if (!c.back?.trim()) e.push('empty back')
+  if (c.type === 'basic' && !c.back?.trim()) e.push('empty back') // other types show the answer itself
   if (![1, 2, 3].includes(c.difficulty)) e.push('bad difficulty')
   if (c.type === 'multiple-choice') {
     if (!c.choices || c.choices.length < 3 || c.choices.length > 4) e.push('needs 3-4 choices')

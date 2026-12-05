@@ -56,7 +56,7 @@ export function CardView({ card, onGrade }: Props) {
             </div>
           )}
 
-          {revealed && <Markdown text={card.back} className="back" />}
+          {revealed && card.back && <Markdown text={card.back} className="back" />}
           {revealed && card.source && <a className="source" href={card.source.url} target="_blank" rel="noreferrer">{card.source.title} ↗</a>}
           {!auto && !revealed && <div className="hint">Tap to reveal</div>}
         </article>

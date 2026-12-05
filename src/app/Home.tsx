@@ -7,7 +7,7 @@ import { getTheme, setTheme, type Theme } from '../theme'
 
 const NEXT: Record<Theme, Theme> = { system: 'light', light: 'dark', dark: 'system' }
 
-export function Home({ onStart }: { onStart: (k: SessionKind) => void }) {
+export function Home({ onStart, onLibrary, onAdd }: { onStart: (k: SessionKind) => void; onLibrary: () => void; onAdd: () => void }) {
   const phase = manifest.phases.find((p) => p.id === store.currentPhase)!
   const phaseCards = store.cards.filter((c) => c.phase === phase.id)
   const started = phaseCards.filter((c) => store.states.has(c.id)).length
@@ -48,6 +48,11 @@ export function Home({ onStart }: { onStart: (k: SessionKind) => void }) {
         <div className="bar" aria-label={`${started} of ${phaseCards.length} cards started`}><div style={{ width: `${phaseCards.length ? (started / phaseCards.length) * 100 : 0}%` }} /></div>
         <div className="meta">{started} of {phaseCards.length} cards started · {due} due · {fresh} new left today</div>
       </section>
+
+      <nav className="tools">
+        <button className="btn grow" onClick={onLibrary}>Library</button>
+        <button className="btn grow" onClick={onAdd}>+ Card</button>
+      </nav>
 
       <nav className="sessions" aria-label="Start a session">
         <button className="btn session-btn" onClick={() => onStart('quick')}>

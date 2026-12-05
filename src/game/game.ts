@@ -17,12 +17,13 @@ export type GameState = {
   deep: number
   perfect: number // sessions of 10+ cards with no misses
   early: number // sessions finished before 7 a.m.
+  created: number // cards made in the app
   badges: Record<string, string> // badge id -> day earned
 }
 
 export const newGame = (): GameState => ({
   xp: 0, streak: 0, bestStreak: 0, freezes: 0, freezesUsed: 0, coveredDay: null, goalDay: null, goalDays: 0,
-  bestCombo: 0, sessions: 0, quick: 0, deep: 0, perfect: 0, early: 0, badges: {},
+  bestCombo: 0, sessions: 0, quick: 0, deep: 0, perfect: 0, early: 0, created: 0, badges: {},
 })
 
 /** XP for one answer, where `combo` is the combo after this answer. */
@@ -74,7 +75,7 @@ export function meetGoal(g: GameState, today: string): GameState {
 type Totals = { reviews: number; lessons: number }
 export type Badge = { id: string; icon: string; name: string; desc: string; test: (g: GameState, t: Totals) => boolean }
 
-// ponytail: Card Smith, Night Owl, Gatekeeper and Shipped It arrive with their features (M5, M6).
+// ponytail: Night Owl, Gatekeeper and Shipped It arrive with their features (M6).
 export const badges: Badge[] = [
   { id: 'first-rep', icon: '1', name: 'First Rep', desc: 'Finish your first session.', test: (g) => g.sessions >= 1 },
   { id: 'pocket-pro', icon: 'Q7', name: 'Pocket Pro', desc: 'Finish 7 Quick sessions.', test: (g) => g.quick >= 7 },
@@ -87,6 +88,7 @@ export const badges: Badge[] = [
   { id: 'combo-breaker', icon: '×25', name: 'Combo Breaker', desc: 'Get a 25-answer combo.', test: (g) => g.bestCombo >= 25 },
   { id: 'perfect-ten', icon: '10/10', name: 'Perfect Ten', desc: 'Finish a session of 10+ cards with no misses.', test: (g) => g.perfect >= 1 },
   { id: 'early-bird', icon: 'AM', name: 'Early Bird', desc: 'Finish a session before 7 a.m.', test: (g) => g.early >= 1 },
+  { id: 'card-smith', icon: 'C25', name: 'Card Smith', desc: 'Create 25 of your own cards.', test: (g) => g.created >= 25 },
   { id: 'century', icon: '100', name: 'Century', desc: 'Review 100 cards.', test: (_, t) => t.reviews >= 100 },
   { id: 'thousand', icon: '1K', name: 'Thousand Reps', desc: 'Review 1,000 cards.', test: (_, t) => t.reviews >= 1000 },
   { id: 'bookworm', icon: 'L5', name: 'Bookworm', desc: 'Read 5 lessons.', test: (_, t) => t.lessons >= 5 },

@@ -34,7 +34,7 @@ export function Session({ kind, onDone }: { kind: SessionKind; onDone: (r: Sessi
     return (
       <div className="screen session">
         <TopBar onClose={() => onDone(result())} done={0} total={q.length} combo={0} />
-        <LessonView lesson={lesson} onFinish={finish} cta={q.length ? `Practice ${q.length} cards` : 'Done'} />
+        <LessonView lesson={lesson} inSession={!!q.length} onFinish={finish} cta={q.length ? `Practice ${q.length} cards` : 'Done'} />
       </div>
     )
   }
