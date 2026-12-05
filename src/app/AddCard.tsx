@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BadgeRow } from '../components/Game'
+import { Earned } from '../components/Game'
 import { manifest } from '../content/loader'
 import { validateCard, type Card, type CardType, type PhaseId } from '../content/schema'
 import { addCard } from '../db/store'
@@ -95,7 +95,7 @@ export function AddCard({ phase: p0, topic: t0, onBack }: { phase: PhaseId; topi
             <div>It comes first in your next Break or Deep session.</div>
           </div>
         )}
-        {saved?.badges.map((b) => <BadgeRow key={b.id} b={b} />)}
+        <Earned badges={saved?.badges} />
 
         <button className="btn primary wide" type="submit">Save card</button>
       </form>

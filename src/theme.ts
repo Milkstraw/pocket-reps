@@ -1,4 +1,4 @@
-// ponytail: localStorage, not IndexedDB, so it applies before first render. Moves into Settings in M7.
+// ponytail: localStorage, not IndexedDB, so it applies before first render. Set from the Settings screen.
 export type Theme = 'system' | 'light' | 'dark'
 const KEY = 'theme'
 const media = matchMedia('(prefers-color-scheme: dark)')

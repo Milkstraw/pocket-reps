@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { haptic, sound } from '../feel'
 import type { Badge } from '../game/game'
 import { levelFor } from '../game/game'
 import { rules } from '../game/rules'
@@ -42,4 +44,25 @@ export function BadgeRow({ b }: { b: Badge }) {
       <div><div className="badge-name">{b.name}</div><div className="badge-desc">{b.desc}</div></div>
     </div>
   )
+}
+
+const BITS = ['var(--hit)', 'var(--ok)', 'var(--text)', 'var(--surface)']
+/** A small confetti burst for level-ups, badges and cleared phases. Skipped under reduced motion; never blocks taps. */
+export function Confetti() {
+  useEffect(() => { sound('win'); haptic() }, [])
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return null
+  return (
+    <div className="confetti" aria-hidden="true">
+      {Array.from({ length: 28 }, (_, i) => {
+        const angle = (i / 28) * Math.PI * 2, dist = 90 + ((i * 53) % 90)
+        return <i key={i} style={{ '--x': `${Math.cos(angle) * dist}px`, '--y': `${Math.sin(angle) * dist - 40}px`, '--r': `${(i * 97) % 540}deg`, background: BITS[i % 4] } as React.CSSProperties} />
+      })}
+    </div>
+  )
+}
+
+/** Badges just earned, with a confetti burst unless the screen already throws one. */
+export function Earned({ badges, quiet }: { badges?: Badge[]; quiet?: boolean }) {
+  if (!badges?.length) return null
+  return <>{!quiet && <Confetti />}{badges.map((b) => <BadgeRow key={b.id} b={b} />)}</>
 }

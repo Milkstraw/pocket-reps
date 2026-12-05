@@ -1,14 +1,11 @@
-import { useState } from 'react'
 import { manifest } from '../content/loader'
 import { Flame, GoalRing, LevelBar } from '../components/Game'
-import { checkInDue, dueCount, goalDoneToday, newLeftToday, nextLesson, store, todayGoalCards } from '../db/store'
+import { backupDue, checkInDue, daysSinceBackup, dueCount, goalDoneToday, newLeftToday, nextLesson, store, todayGoalCards } from '../db/store'
 import type { SessionKind } from '../srs/queue'
-import { getTheme, setTheme, type Theme } from '../theme'
 
-const NEXT: Record<Theme, Theme> = { system: 'light', light: 'dark', dark: 'system' }
-
-export function Home({ onStart, onLibrary, onBooks, onPlan, onCheckIn, onAdd }: {
+export function Home({ onStart, onLibrary, onBooks, onPlan, onCheckIn, onAdd, onProgress, onSettings }: {
   onStart: (k: SessionKind) => void; onLibrary: () => void; onBooks: () => void; onPlan: () => void; onCheckIn: () => void; onAdd: () => void
+  onProgress: () => void; onSettings: () => void
 }) {
   const phase = manifest.phases.find((p) => p.id === store.currentPhase)!
   const phaseCards = store.cards.filter((c) => c.phase === phase.id)
@@ -17,19 +14,26 @@ export function Home({ onStart, onLibrary, onBooks, onPlan, onCheckIn, onAdd }: 
   const fresh = newLeftToday()
   const lesson = nextLesson()
   const goal = goalDoneToday()
-  const [theme, setT] = useState(getTheme)
-  const cycleTheme = () => { setTheme(NEXT[theme]); setT(NEXT[theme]) }
 
   return (
     <div className="screen home">
       <header className="home-head">
         <div className="label">Pocket Reps</div>
-        <button className="btn theme-btn" onClick={cycleTheme} aria-label={`Theme: ${theme}. Tap to change.`}>{theme}</button>
+        <div className="head-btns">
+          <button className="btn head-btn" onClick={onProgress}>Progress</button>
+          <button className="btn head-btn" onClick={onSettings}>Settings</button>
+        </div>
       </header>
 
       {checkInDue() && (
         <button className="btn primary banner" onClick={onCheckIn}>
           <span className="label">Sunday check-in</span><span className="sub">Three questions, 10 minutes. Plan the week's study nights.</span>
+        </button>
+      )}
+
+      {backupDue() && (
+        <button className="btn banner" onClick={onSettings}>
+          <span className="label">Back up your progress</span><span className="sub">{store.lastBackup ? `Last backup ${daysSinceBackup()} days ago.` : 'No backup yet.'} Export takes a few seconds.</span>
         </button>
       )}
 

@@ -8,6 +8,8 @@ import { Books, Reader } from './Books'
 import { Boss, BossResult, CheckInScreen, Focus, Plan, type BossOutcome } from './Plan'
 import { LessonScreen, Library, Topic } from './Library'
 import { Home } from './Home'
+import { Progress } from './Progress'
+import { Settings } from './Settings'
 import { Session, type SessionResult } from './Session'
 import { Summary } from './Summary'
 
@@ -16,6 +18,7 @@ type Screen =
   | { name: 'topic'; phase: PhaseId; topic: string } | { name: 'lesson'; id: string; back: Screen }
   | { name: 'add'; phase: PhaseId; topic?: string; back: Screen } | { name: 'books' } | { name: 'reader'; id: string }
   | { name: 'plan' } | { name: 'focus' } | { name: 'checkin' } | { name: 'boss'; phase: PhaseId } | { name: 'bossResult'; r: BossOutcome }
+  | { name: 'progress' } | { name: 'settings' }
 
 export function App() {
   const [screen, setScreen] = useState<Screen>({ name: 'home' })
@@ -51,7 +54,10 @@ export function App() {
     return <Reader id={here.id} onBack={() => setScreen({ name: 'books' })} onLesson={(id) => setScreen({ name: 'lesson', id, back: here })}
       onAdd={() => setScreen({ name: 'add', phase: stick ? 'warm-up' : store.currentPhase, topic: stick ? 'made-to-stick' : undefined, back: here })} />
   }
+  if (screen.name === 'progress') return <Progress onBack={home} />
+  if (screen.name === 'settings') return <Settings onBack={home} />
   if (screen.name === 'add') return <AddCard phase={screen.phase} topic={screen.topic} onBack={() => setScreen(screen.back)} />
   return <Home onStart={(kind) => setScreen({ name: 'session', kind })} onLibrary={() => setScreen({ name: 'library' })} onBooks={() => setScreen({ name: 'books' })} onPlan={plan} onCheckIn={() => setScreen({ name: 'checkin' })}
+    onProgress={() => setScreen({ name: 'progress' })} onSettings={() => setScreen({ name: 'settings' })}
     onAdd={() => setScreen({ name: 'add', phase: store.currentPhase, back: { name: 'home' } })} />
 }

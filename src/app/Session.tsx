@@ -5,6 +5,7 @@ import { answer, markRead, startSession, store } from '../db/store'
 import type { SessionKind } from '../srs/queue'
 import type { Grade } from '../srs/scheduler'
 import type { Badge } from '../game/game'
+import { haptic, sound } from '../feel'
 
 export type SessionResult = {
   kind: SessionKind; reviewed: number; correct: number; bestCombo: number; xp: number; xpBefore: number
@@ -42,6 +43,8 @@ export function Session({ kind, onDone }: { kind: SessionKind; onDone: (r: Sessi
   const grade = (g: Grade) => {
     const id = q[i]
     const ok = g === 'good' || g === 'easy'
+    if (ok) haptic()
+    sound(g === 'again' ? 'miss' : 'good')
     const combo = g === 'again' ? 0 : ok ? s.combo + 1 : s.combo
     const xp = answer(id, g, Date.now() - shownAt.current, combo)
     shownAt.current = Date.now()

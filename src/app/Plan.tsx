@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BadgeRow } from '../components/Game'
+import { Confetti, Earned } from '../components/Game'
 import { CardView } from '../components/CardView'
 import { manifest } from '../content/loader'
 import type { PhaseId } from '../content/schema'
@@ -55,7 +55,7 @@ export function Plan({ onBack, onFocus, onCheckIn, onBoss, onCleared }: {
 
       <section className="block">
         <div className="label">Minimum-week mode</div>
-        <p className="row-meta">Busy week? Drop to the minimum instead of to zero. Halves the daily card goal to {Math.ceil(rules.dailyGoal.cards * rules.minWeek.goalFactor)} for {rules.minWeek.days} days, and your streak stays safe.</p>
+        <p className="row-meta">Busy week? Drop to the minimum instead of to zero. Halves the daily card goal to {Math.ceil(store.settings.goalCards * rules.minWeek.goalFactor)} for {rules.minWeek.days} days, and your streak stays safe.</p>
         <label className="toggle">
           <input type="checkbox" checked={minOn} onChange={(e) => { setMinWeek(e.target.checked); redraw((n) => n + 1) }} />
           <span>{minOn ? `On until ${store.game.minWeekUntil} · goal ${todayGoalCards()} cards` : 'Off'}</span>
@@ -103,7 +103,7 @@ function GateCard({ phase, onBoss, onChange }: { phase: PhaseId; onBoss: () => v
           <input value={note} placeholder="Link, repo, who uses it…" onChange={(e) => setNote(e.target.value)} onBlur={() => { if (note !== (g.note ?? '')) setShipped(phase, !!g.shipped, note) }} />
         </label>
       </div>
-      {result?.badges.map((b) => <BadgeRow key={b.id} b={b} />)}
+      <Earned badges={result?.badges} />
     </div>
   )
 }
@@ -164,7 +164,7 @@ export function Focus({ onBack }: { onBack: () => void }) {
         <div className="verdict ok" role="status"><div className="label">Logged {saved.minutes} min · +{saved.xp} XP</div>
           {saved.xp === 0 && <div>Focus XP is capped at {rules.focus.xpCapPerDay} a day.</div>}</div>
       )}
-      {saved?.badges.map((b) => <BadgeRow key={b.id} b={b} />)}
+      <Earned badges={saved?.badges} />
 
       <section>
         <div className="label section-label">This week · {fmtH(hours(week))} of {rules.focus.floorHours} h floor, {rules.focus.targetHours} h target</div>
@@ -256,7 +256,8 @@ export function BossResult({ r, onDone }: { r: BossOutcome; onDone: () => void }
         <div className="label">Phase cleared</div>
         <div className="hero-block"><div className="hero-number">{name(r.cleared)}</div><div className="label">Both gates done</div></div>
         {r.next ? <p className="lead">Next up: {name(r.next)}. New cards now come from there.</p> : <p className="lead">That was the last phase. Go get the job.</p>}
-        {r.badges.map((b) => <BadgeRow key={b.id} b={b} />)}
+        <Confetti />
+        <Earned badges={r.badges} quiet />
         <footer className="actions"><button className="btn ink wide" onClick={onDone} autoFocus>Done</button></footer>
       </div>
     )
@@ -266,7 +267,7 @@ export function BossResult({ r, onDone }: { r: BossOutcome; onDone: () => void }
       <div className="label">Boss quiz · {name(r.phase)}</div>
       <div className="hero-block"><div className="hero-number">{r.pct}%</div><div className="label">{r.passed ? `Passed · +${r.xp} XP` : `${rules.boss.passPct}% to pass`}</div></div>
       <p className="lead">{r.passed ? (gate(r.phase).shipped ? '' : 'Now check off the real-world gate to clear the phase.') : `Review the misses and try again in ${rules.boss.retakeHours} hours.`}</p>
-      {r.badges.map((b) => <BadgeRow key={b.id} b={b} />)}
+      <Earned badges={r.badges} />
       <footer className="actions"><button className="btn ink wide" onClick={onDone} autoFocus>Done</button></footer>
     </div>
   )

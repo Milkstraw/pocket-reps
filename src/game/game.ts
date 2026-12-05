@@ -23,11 +23,12 @@ export type GameState = {
   minWeekUntil: string | null // last day of minimum-week mode
   gates: Partial<Record<PhaseId, Gate>>
   badges: Record<string, string> // badge id -> day earned
+  weekXp: Record<string, number> // Monday of the week -> XP earned that week
 }
 
 export const newGame = (): GameState => ({
   xp: 0, streak: 0, bestStreak: 0, freezes: 0, freezesUsed: 0, coveredDay: null, goalDay: null, goalDays: 0,
-  bestCombo: 0, sessions: 0, quick: 0, deep: 0, perfect: 0, early: 0, created: 0, nightOwl: 0, minWeekUntil: null, gates: {}, badges: {},
+  bestCombo: 0, sessions: 0, quick: 0, deep: 0, perfect: 0, early: 0, created: 0, nightOwl: 0, minWeekUntil: null, gates: {}, badges: {}, weekXp: {},
 })
 
 /** XP for one answer, where `combo` is the combo after this answer. */
@@ -67,8 +68,8 @@ const addDays = (d: string, n: number) => new Date(Date.parse(d) + n * DAY).toIS
 export const startMinWeek = (g: GameState, today: string): GameState => ({ ...g, minWeekUntil: addDays(today, rules.minWeek.days - 1) })
 
 /** Cards needed for today's goal: halved in minimum-week mode. */
-export const goalCards = (g: GameState, today: string) =>
-  minWeekOn(g, today) ? Math.ceil(rules.dailyGoal.cards * rules.minWeek.goalFactor) : rules.dailyGoal.cards
+export const goalCards = (g: GameState, today: string, cards: number = rules.dailyGoal.cards) =>
+  minWeekOn(g, today) ? Math.ceil(cards * rules.minWeek.goalFactor) : cards
 
 export const goalMet = (reviewsToday: number, lessonsToday: number, cards: number = rules.dailyGoal.cards) =>
   reviewsToday >= cards || lessonsToday >= rules.dailyGoal.lessons

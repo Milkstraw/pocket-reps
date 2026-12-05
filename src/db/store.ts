@@ -14,6 +14,9 @@ import { db, getMeta, setMeta } from './db'
 
 export const phaseOrder = manifest.phases.map((p) => p.id)
 
+export type Settings = { goalCards: number; newPerDay: number; sound: boolean; haptics: boolean }
+export const defaultSettings: Settings = { goalCards: rules.dailyGoal.cards, newPerDay: rules.newCardsPerDay, sound: false, haptics: true }
+
 export const store = {
   cards: [] as Card[],
   byId: new Map<string, Card>(),
@@ -30,12 +33,15 @@ export const store = {
   newTodayKey: '',
   game: newGame(),
   pinned: [] as string[],
+  settings: defaultSettings,
+  lastBackup: null as number | null,
+  firstUse: null as number | null, // first review, for the backup reminder
 }
 
 export async function boot() {
   await syncContent()
   const today = dayStart()
-  const [cards, lessons, states, reads, phase, todays, totalReviews, game, pinned, focusToday, lastCheckIn] = await Promise.all([
+  const [cards, lessons, states, reads, phase, todays, totalReviews, game, pinned, focusToday, lastCheckIn, settings, lastBackup, first] = await Promise.all([
     db.cards.toArray(),
     db.lessons.toArray(),
     db.states.toArray(),
@@ -47,6 +53,9 @@ export async function boot() {
     getMeta<string[]>('pinned', []),
     db.focus.where('at').aboveOrEqual(today).toArray(),
     db.checkins.orderBy('week').last(),
+    getMeta<Partial<Settings>>('settings', {}),
+    getMeta<number | null>('lastBackup', null),
+    db.reviews.orderBy('reviewedAt').first(),
   ])
   Object.assign(store, {
     cards,
@@ -64,6 +73,9 @@ export async function boot() {
     newTodayKey: dayKey(),
     game: settle({ ...newGame(), ...game }, dayKey()),
     pinned,
+    settings: { ...defaultSettings, ...settings },
+    lastBackup,
+    firstUse: first ? +first.reviewedAt : null,
   })
   void saveGame()
 }
@@ -76,7 +88,7 @@ function rollDay() {
   void saveGame()
 }
 
-export const newLeftToday = () => (rollDay(), Math.max(0, rules.newCardsPerDay - store.newToday))
+export const newLeftToday = () => (rollDay(), Math.max(0, store.settings.newPerDay - store.newToday))
 export const dueCount = (now = new Date()) => [...store.states.values()].filter((s) => !isNew(s) && s.due <= now).length
 
 /** Next unread lesson in the current phase, in topic order. */
@@ -128,9 +140,12 @@ export function markRead(lessonId: string): number {
 function gain(xp: number) {
   const before = store.game.xp
   store.game = { ...store.game, xp: before + xp }
-  if (goalMet(store.reviewsToday, store.lessonsToday, goalCards(store.game, dayKey()))) store.game = meetGoal(store.game, dayKey())
+  if (goalMet(store.reviewsToday, store.lessonsToday, todayGoalCards())) store.game = meetGoal(store.game, dayKey())
+  const added = store.game.xp - before
+  const week = weekOf(dayKey())
+  if (added) store.game = { ...store.game, weekXp: { ...store.game.weekXp, [week]: (store.game.weekXp[week] ?? 0) + added } }
   void saveGame()
-  return store.game.xp - before
+  return added
 }
 
 export const goalDoneToday = () => (rollDay(), store.game.goalDay === dayKey())
@@ -182,7 +197,26 @@ export function mastery(phase: PhaseId, topic: string) {
   return cards.length ? Math.round((cards.filter((c) => isMastered(store.states.get(c.id))).length / cards.length) * 100) : 0
 }
 
-export const todayGoalCards = () => (rollDay(), goalCards(store.game, dayKey()))
+export const todayGoalCards = () => (rollDay(), goalCards(store.game, dayKey(), store.settings.goalCards))
+
+export function saveSettings(patch: Partial<Settings>) {
+  store.settings = { ...store.settings, ...patch }
+  setMeta('settings', store.settings).catch((e) => console.error('save settings failed', e))
+  gain(0) // a lower goal can mean today's goal is already met
+}
+
+/** Manual override of the current phase: decides where new cards come from. */
+export function setPhase(id: PhaseId) {
+  store.currentPhase = id
+  setMeta('currentPhase', id).catch((e) => console.error('save phase failed', e))
+}
+
+/** Days since the last export, or since first use if never exported; null before any study. */
+export function daysSinceBackup(now = Date.now()) {
+  const since = store.lastBackup ?? store.firstUse
+  return since == null ? null : Math.floor((now - since) / 864e5)
+}
+export const backupDue = () => (daysSinceBackup() ?? 0) >= rules.backupReminderDays
 
 /** Minimum-week mode: halve the daily card goal for 7 days, or end it early. */
 export function setMinWeek(on: boolean) {

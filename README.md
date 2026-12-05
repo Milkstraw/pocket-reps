@@ -10,7 +10,7 @@ See [SPEC.md](SPEC.md) for the full design.
 2. Tap Share → **Add to Home Screen**.
 3. Always open it from the home-screen icon.
 
-**Storage note:** a home-screen web app on iPhone keeps its own storage, separate from Safari. Progress made in Safari won't show up in the installed app, and the other way around. Everything is stored on the device only, so use Export (coming in milestone 7) regularly for backups.
+**Storage note:** a home-screen web app on iPhone keeps its own storage, separate from Safari. Progress made in Safari won't show up in the installed app, and the other way around. Everything is stored on the device only, so export a backup now and then: **Settings → Export** saves `pocket-reps-backup-YYYY-MM-DD.json` through the share sheet (choose Save to Files). **Settings → Import** previews a backup and replaces this device's data with it. Backups hold your progress, your own cards, focus logs and check-ins. They leave out books (import those again) and the built-in content (it comes with the app). The home screen reminds you after 14 days without a backup.
 
 ## Sessions
 
@@ -24,7 +24,7 @@ New cards come from the current phase, 10 per day. Reviews are scheduled with FS
 
 ## Books
 
-**Books → Import a PDF** reads a PDF that has a real text layer, on the phone, and turns it into short parts with your place saved. The book's text is stored on that device only. It never goes in this repo or on the website. Importing needs a connection once, to load the PDF reader. Study lessons can point at a book chapter with `book: { title, chapter }` in their frontmatter; the reader offers them at the end of that chapter.
+**Books → Import a book or PDF** takes either a PDF with a real text layer or a book file made on a computer with `npm run book -- "path/to/book.pdf"`, which writes a cleaner `.pocketbook.json` next to the PDF (it skips title, contents, notes and index pages). The import reads the PDF on the phone, and turns it into short parts with your place saved. The book's text is stored on that device only. It never goes in this repo or on the website. Importing needs a connection once, to load the PDF reader. Study lessons can point at a book chapter with `book: { title, chapter }` in their frontmatter; the reader offers them at the end of that chapter.
 
 ## Develop
 

@@ -1,4 +1,4 @@
-import { BadgeRow } from '../components/Game'
+import { Confetti, Earned } from '../components/Game'
 import { goalDoneToday, store, todayGoalCards } from '../db/store'
 import { levelFor } from '../game/game'
 import { rules } from '../game/rules'
@@ -9,11 +9,13 @@ export function Summary({ r, onDone }: { r: SessionResult; onDone: () => void })
   const before = levelFor(r.xpBefore), after = levelFor(store.game.xp)
   const goal = goalDoneToday()
   const toGoal = Math.max(0, todayGoalCards() - store.reviewsToday)
+  const levelUp = after.level > before.level
   return (
     <div className="screen center summary">
       <div className="label">Session done</div>
       <div className="hero-block"><div className="hero-number">+{r.xp}</div><div className="label">XP earned</div></div>
-      {after.level > before.level && (
+      {levelUp && <Confetti />}
+      {levelUp && (
         <div className="block levelup"><div className="label">Level up</div><div className="stat-num">Level {after.level}</div>{after.rank !== before.rank && <div className="label">New rank: {after.rank}</div>}</div>
       )}
       <div className="stats">
@@ -29,7 +31,7 @@ export function Summary({ r, onDone }: { r: SessionResult; onDone: () => void })
       {!!r.badges?.length && (
         <section className="badges" aria-label="Badges earned">
           <div className="label">{r.badges.length === 1 ? 'Badge earned' : 'Badges earned'}</div>
-          {r.badges.map((b) => <BadgeRow key={b.id} b={b} />)}
+          <Earned badges={r.badges} quiet={levelUp} />
         </section>
       )}
       {r.lessonTitle && <p className="lead">Read: {r.lessonTitle}</p>}

@@ -1,3 +1,4 @@
+import { haptic } from '../feel'
 import { useMemo, useState } from 'react'
 import type { Card } from '../content/schema'
 import type { Grade } from '../srs/scheduler'
@@ -20,7 +21,7 @@ export function CardView({ card, onGrade }: Props) {
   const right = card.type === 'multiple-choice' ? picked === card.answer : matches(typed, card.answer ?? '')
   const front = card.type === 'cloze' ? renderCloze(card.front, revealed) : card.front
 
-  const reveal = () => setRevealed(true)
+  const reveal = () => { haptic(); setRevealed(true) }
   const submitTyped = (e: React.FormEvent) => { e.preventDefault(); if (typed.trim()) reveal() }
 
   return (
