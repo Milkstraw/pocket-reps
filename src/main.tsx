@@ -5,6 +5,9 @@ import './styles/app.css'
 import { createRoot } from 'react-dom/client'
 import { App } from './app/App'
 import { boot } from './db/store'
+import { applyTheme } from './theme'
+
+applyTheme()
 
 boot()
   .catch((e) => console.error('boot failed', e))

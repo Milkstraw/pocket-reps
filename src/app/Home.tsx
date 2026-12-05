@@ -1,6 +1,10 @@
+import { useState } from 'react'
 import { manifest } from '../content/loader'
 import { dueCount, newLeftToday, nextLesson, store } from '../db/store'
 import type { SessionKind } from '../srs/queue'
+import { getTheme, setTheme, type Theme } from '../theme'
+
+const NEXT: Record<Theme, Theme> = { system: 'light', light: 'dark', dark: 'system' }
 
 export function Home({ onStart }: { onStart: (k: SessionKind) => void }) {
   const phase = manifest.phases.find((p) => p.id === store.currentPhase)!
@@ -9,11 +13,14 @@ export function Home({ onStart }: { onStart: (k: SessionKind) => void }) {
   const due = dueCount()
   const fresh = newLeftToday()
   const lesson = nextLesson()
+  const [theme, setT] = useState(getTheme)
+  const cycleTheme = () => { setTheme(NEXT[theme]); setT(NEXT[theme]) }
 
   return (
     <div className="screen home">
       <header className="home-head">
         <div className="label">Pocket Reps</div>
+        <button className="btn theme-btn" onClick={cycleTheme} aria-label={`Theme: ${theme}. Tap to change.`}>{theme}</button>
       </header>
 
       <section className="block phase">

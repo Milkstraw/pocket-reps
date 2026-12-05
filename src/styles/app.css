@@ -25,17 +25,17 @@
 [data-pairing='peach'] { --ground: #ffb38a; --hit: #2f4bff; --hit-text: var(--paper); }
 [data-pairing='lilac'] { --ground: #c9b6ff; --hit: #3ddc84; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161616;
-    --surface: #222222;
-    --text: #f4f4f4;
-    --line: #f4f4f4;
-    --muted: #b8b8b8;
-    color-scheme: dark;
-  }
+/* data-theme is set by src/theme.ts: System follows the phone, or Light/Dark is forced. */
+[data-theme='dark'] {
+  --bg: #161616;
+  --surface: #222222;
+  --text: #f4f4f4;
+  --line: #f4f4f4;
+  --muted: #b8b8b8;
+  color-scheme: dark;
   /* In dark mode the phase color moves from the page ground into the shadows. */
-  :root { --shadow: 4px 4px 0 var(--ground); --shadow-hero: 8px 8px 0 var(--ground); }
+  --shadow: 4px 4px 0 var(--ground);
+  --shadow-hero: 8px 8px 0 var(--ground);
 }
 
 * { box-sizing: border-box; }
@@ -100,13 +100,12 @@ mark { background: var(--hit); color: var(--hit-text); padding: 0 4px; }
 .btn.wide { width: 100%; }
 .btn.grow { flex: 1; }
 .btn.icon { min-width: 48px; padding: 0; font-size: 28px; line-height: 1; box-shadow: none; }
-@media (prefers-color-scheme: dark) {
-  .btn.ink { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-}
+[data-theme='dark'] .btn.ink { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 
 /* Home */
 .home { gap: 20px; }
 .home-head { display: flex; justify-content: space-between; align-items: center; min-height: 32px; }
+.theme-btn { min-height: 44px; padding: 8px 12px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; box-shadow: none; }
 .phase .meta { font-size: 14px; color: var(--muted); margin-top: 8px; }
 .bar { height: 14px; border: 2px solid var(--line); background: var(--surface); }
 .bar > div { height: 100%; background: var(--hit); }
@@ -160,11 +159,14 @@ mark { background: var(--hit); color: var(--hit-text); padding: 0 4px; }
 .grade { flex: 1; padding: 12px 4px; font-size: 15px; }
 .grade.again { background: var(--miss); color: var(--ink); }
 .grade.good { background: var(--ink); color: var(--paper); }
-@media (prefers-color-scheme: dark) { .grade.good { background: var(--paper); color: var(--ink); } }
+[data-theme='dark'] .grade.good { background: var(--paper); color: var(--ink); }
 
 /* Summary */
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
 .stat-num { font-weight: 900; font-size: 36px; line-height: 1; margin-bottom: 4px; }
+
+/* Netlify's free-plan badge, injected by their HUD script */
+#nl-badge-frame { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
