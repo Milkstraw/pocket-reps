@@ -1,6 +1,6 @@
 ---
 id: p1-py-project
-phase: phase-1
+phase: warm-up
 topic: python
 title: From script to project
 minutes: 4

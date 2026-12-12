@@ -72,8 +72,8 @@ content/
 
 | Phase id | Name | Plan dates | Topics |
 | --- | --- | --- | --- |
-| `warm-up` | Prove it | Dec 2026–Jan 2027 | LLM fundamentals, Prompting, Evals, Discovery interviews, Measuring impact, Case-study writing, Learning habits, What an FDE does, Getting people to adopt tools, Made to Stick (optional) |
-| `phase-1` | Build depth | Feb–Apr 2027 | Python fundamentals, Testing with pytest, Read this code, SQL, Git, Shell, Debugging and logging, RAG, Agents, tool use, and MCP, Adoption and change |
+| `warm-up` | Prove it | Dec 2026–Jan 2027 | Python fundamentals, Testing with pytest, LLM fundamentals, Prompting, Evals, Discovery interviews, Measuring impact, Case-study writing, Internal pitch and business cases, Learning habits, What an FDE does, Getting people to adopt tools, Made to Stick (optional) |
+| `phase-1` | Build depth | Feb–Apr 2027 | Read this code, SQL, Git, Shell, Debugging and logging, RAG, Agents, tool use, and MCP, Adoption and change |
 | `phase-2` | Deploy for others | May–Aug 2027 | Practical coding, HTTP and REST APIs, Deployment; optional: TypeScript, FastAPI, Databases and auth, AWS basics |
 | `phase-3` | Search | Sep–Dec 2027 | The FDE job search, Customer-scenario interviews |
 | `phase-4` | Second wave | 2028 | System design, Practical coding: interview level, Defend your code |
@@ -220,9 +220,9 @@ Each phase has two gates, mirroring the study plan:
 
 | Phase | Real-world gate |
 | --- | --- |
-| Prove it | Eval score published: the DrawDesk-Intake eval set with a tracked score |
-| Build depth | The Draws Calculator in Git with tests and a README, plus the first case study drafted with before-data |
-| Deploy for others | A deployed tool someone else uses weekly, and timed practical coding done comfortably |
+| Prove it | Eval score published: the DrawDesk-Intake eval set with a tracked score, plus case study 1 drafted with before-data |
+| Build depth | DrawDesk-Intake's core rebuilt in Python by hand, with pytest tests and explained line by line without AI, plus a read-only draws MCP server |
+| Deploy for others | A deployed tool someone else uses weekly (the sales team, or a client outside lending), two case studies with before-and-after numbers, and timed practical coding done comfortably |
 | Search | First FDE applications sent, with two or three case studies and an updated LinkedIn |
 | Second wave | An FDE offer or a new internal title |
 

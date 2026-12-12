@@ -1,6 +1,6 @@
 ---
 id: p1-test-edges
-phase: phase-1
+phase: warm-up
 topic: pytest
 title: Testing the edges
 minutes: 4
