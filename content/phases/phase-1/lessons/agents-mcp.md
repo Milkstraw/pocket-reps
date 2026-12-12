@@ -1,6 +1,6 @@
 ---
 id: p3-agents-tools
-phase: phase-3
+phase: phase-1
 topic: agents-mcp
 title: "Tools, agents and MCP without the hype"
 minutes: 6

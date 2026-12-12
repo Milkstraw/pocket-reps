@@ -1,6 +1,6 @@
 ---
 id: p3-evals-score
-phase: phase-3
+phase: warm-up
 topic: evals
 title: "Evals: turn \"seems good\" into a number"
 minutes: 6
@@ -10,7 +10,7 @@ links:
 relatedCards: [p3-eval-003, p3-eval-006, p3-eval-007]
 ---
 
-Phase 3's gate asks for an email responder with a **tracked eval score**. That number is what separates a demo from a system a team will trust.
+Your first gate is **Eval score published**: the DrawDesk-Intake eval set with a tracked score. That number is what separates a demo from a system a team will trust.
 
 ## Build the set from real email
 
@@ -51,4 +51,4 @@ Each time a specialist fixes a bad draft, add that email to the set. Over months
 
 ## Show the trend
 
-A simple chart of score by week, next to "share of drafts sent without edits," is the evidence for Phase 3's gate. It's also the core of a Phase 4 case study.
+A simple chart of score by week, next to "share of drafts sent without edits," is the evidence for that gate. It's also the core of your first case study.

@@ -1,45 +1,47 @@
 {
-  "version": 1,
+  "version": 2,
   "phases": [
-    { "id": "warm-up", "gate": "Pocket-time swaps 4 days a week for two weeks", "name": "Warm-up", "dates": "Dec 2026", "pairing": "caution", "topics": [
+    { "id": "warm-up", "gate": "Eval score published: the DrawDesk-Intake eval set with a tracked score", "name": "Prove it", "dates": "Dec 2026–Jan 2027", "pairing": "caution", "topics": [
+      { "slug": "llm-fundamentals", "name": "LLM fundamentals" },
+      { "slug": "prompting", "name": "Prompting" },
+      { "slug": "evals", "name": "Evals" },
+      { "slug": "discovery", "name": "Discovery interviews" },
+      { "slug": "measuring-impact", "name": "Measuring impact" },
+      { "slug": "case-studies", "name": "Case-study writing" },
       { "slug": "learning-habits", "name": "Learning habits" },
       { "slug": "fde-role", "name": "What an FDE does" },
       { "slug": "adoption", "name": "Getting people to adopt tools" },
-      { "slug": "made-to-stick", "name": "Made to Stick (book)" }
+      { "slug": "made-to-stick", "name": "Made to Stick (book)", "optional": true }
     ] },
-    { "id": "phase-1", "gate": "The Draws Calculator in Git with a README and passing tests", "name": "Engineering foundations", "dates": "Jan–Mar 2027", "pairing": "concrete", "topics": [
-      { "slug": "shell", "name": "Shell" },
-      { "slug": "git", "name": "Git" },
+    { "id": "phase-1", "gate": "The Draws Calculator in Git with tests and a README, plus the first case study drafted with before-data", "name": "Build depth", "dates": "Feb–Apr 2027", "pairing": "concrete", "topics": [
       { "slug": "python", "name": "Python fundamentals" },
       { "slug": "pytest", "name": "Testing with pytest" },
+      { "slug": "read-code", "name": "Read this code" },
       { "slug": "sql", "name": "SQL" },
-      { "slug": "debugging", "name": "Debugging and logging" }
-    ] },
-    { "id": "phase-2", "gate": "A deployed web app someone else uses weekly", "name": "Real applications", "dates": "Apr–Jun 2027", "pairing": "mint", "topics": [
-      { "slug": "typescript", "name": "TypeScript" },
-      { "slug": "http-apis", "name": "HTTP and REST APIs" },
-      { "slug": "fastapi", "name": "FastAPI" },
-      { "slug": "databases-auth", "name": "Databases and auth" },
-      { "slug": "deployment", "name": "Deployment" }
-    ] },
-    { "id": "phase-3", "gate": "Email responder in use, with a tracked eval score, on AWS", "name": "Applied AI and cloud", "dates": "Jul–Sep 2027", "pairing": "pool", "topics": [
-      { "slug": "llm-fundamentals", "name": "LLM fundamentals" },
-      { "slug": "prompting", "name": "Prompting" },
+      { "slug": "git", "name": "Git" },
+      { "slug": "shell", "name": "Shell" },
+      { "slug": "debugging", "name": "Debugging and logging" },
       { "slug": "rag", "name": "RAG" },
       { "slug": "agents-mcp", "name": "Agents, tool use, and MCP" },
-      { "slug": "evals", "name": "Evals" },
-      { "slug": "aws", "name": "AWS basics" }
+      { "slug": "adoption-change", "name": "Adoption and change" }
     ] },
-    { "id": "phase-4", "gate": "Two or three case studies and an updated LinkedIn", "name": "Do the job before the title", "dates": "Oct–Dec 2027", "pairing": "peach", "topics": [
-      { "slug": "discovery", "name": "Discovery interviews" },
-      { "slug": "adoption-change", "name": "Adoption and change" },
-      { "slug": "case-studies", "name": "Case-study writing" },
-      { "slug": "measuring-impact", "name": "Measuring impact" }
+    { "id": "phase-2", "gate": "A deployed tool someone else uses weekly, and timed practical coding done comfortably", "name": "Deploy for others", "dates": "May–Aug 2027", "pairing": "mint", "topics": [
+      { "slug": "practical-coding", "name": "Practical coding" },
+      { "slug": "http-apis", "name": "HTTP and REST APIs" },
+      { "slug": "deployment", "name": "Deployment" },
+      { "slug": "typescript", "name": "TypeScript", "optional": true },
+      { "slug": "fastapi", "name": "FastAPI", "optional": true },
+      { "slug": "databases-auth", "name": "Databases and auth", "optional": true },
+      { "slug": "aws", "name": "AWS basics", "optional": true }
     ] },
-    { "id": "phase-5", "gate": "An FDE offer or a new internal title", "name": "The jump", "dates": "Jan–Jun 2028", "pairing": "lilac", "topics": [
+    { "id": "phase-3", "gate": "First FDE applications sent, with two or three case studies and an updated LinkedIn", "name": "Search", "dates": "Sep–Dec 2027", "pairing": "pool", "topics": [
+      { "slug": "job-search", "name": "The FDE job search" },
+      { "slug": "customer-scenarios", "name": "Customer-scenario interviews" }
+    ] },
+    { "id": "phase-4", "gate": "An FDE offer or a new internal title", "name": "Second wave", "dates": "2028", "pairing": "peach", "topics": [
       { "slug": "system-design", "name": "System design" },
-      { "slug": "customer-scenarios", "name": "Customer-scenario interviews" },
-      { "slug": "job-search", "name": "The FDE job search" }
+      { "slug": "practical-coding", "name": "Practical coding: interview level" },
+      { "slug": "read-code", "name": "Defend your code" }
     ] }
   ]
 }

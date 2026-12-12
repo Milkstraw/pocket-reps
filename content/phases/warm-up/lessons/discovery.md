@@ -1,6 +1,6 @@
 ---
 id: p4-disc-interviews
-phase: phase-4
+phase: warm-up
 topic: discovery
 title: "Discovery interviews that don't lie to you"
 minutes: 5
@@ -33,7 +33,7 @@ Ask a short question, then wait. Silence feels awkward, and people fill it with 
 
 ## Get numbers now
 
-"About how many draws a week? How long does each take?" Write it down. That baseline is the first line of your Phase 4 case study's results section.
+"About how many draws a week? How long does each take?" Write it down. That baseline is the first line of your case study's results section.
 
 ## Turn yeses into small commitments
 

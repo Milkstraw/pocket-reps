@@ -40,7 +40,7 @@ npm run icons      # regenerate PNG icons from scripts/icons.mjs
 
 Cards and lessons live in `content/phases/<phase>/cards/*.json` and `lessons/*.md` (schemas in `src/content/schema.ts`). They load into IndexedDB on launch and re-sync automatically whenever any content file changes. Syncing never touches review history or cards you create in the app.
 
-Every phase has starter content: 30+ cards and 2 lessons per topic in the Warm-up and Phase 1, and 15 cards and a lesson per topic in Phases 2–5.
+Every topic has starter content: 30+ cards and 2 lessons for the original starter topics, and 15+ cards and a lesson for the rest. Phases, dates, gates and optional topics are set in `content/manifest.json`.
 
 `npm test` validates every card and lesson, checks ids are unique, and checks every `relatedCards` id exists. It also checks those starter amounts.
 

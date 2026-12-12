@@ -28,7 +28,8 @@ export type Lesson = {
   body: string
 }
 
-export type Topic = { slug: string; name: string }
+/** `optional`: shown and studied like any topic, but left out of the boss quiz, so it never blocks a phase. */
+export type Topic = { slug: string; name: string; optional?: boolean }
 /** `gate`: the real-world deliverable that, with the boss quiz, clears the phase. */
 export type Phase = { id: PhaseId; name: string; dates: string; pairing: string; gate: string; topics: Topic[] }
 export type Manifest = { version: number; phases: Phase[] }

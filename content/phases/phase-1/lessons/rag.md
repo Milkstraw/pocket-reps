@@ -1,6 +1,6 @@
 ---
 id: p3-rag-grounded
-phase: phase-3
+phase: phase-1
 topic: rag
 title: "RAG: answer from your own documents"
 minutes: 5
@@ -10,7 +10,7 @@ links:
 relatedCards: [p3-rag-002, p3-rag-004, p3-rag-006]
 ---
 
-A model has never read your draw policy. RAG fixes that by finding the relevant passages and handing them to the model with the question. It's the backbone of the Phase 3 email responder.
+A model has never read your draw policy. RAG fixes that by finding the relevant passages and handing them to the model with the question. It's the backbone of an AI draw-email responder.
 
 ## The pipeline
 

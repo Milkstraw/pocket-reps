@@ -80,7 +80,7 @@
     "back": "Engineering foundations (Git, Python, SQL, tests), real applications (APIs, databases, deployment), and applied AI (RAG, agents, evals). Then adoption work and case studies, then the job search." },
   { "id": "wu-fde-024", "phase": "warm-up", "topic": "fde-role", "type": "cloze", "difficulty": 2,
     "front": "Your rating work for AI training counts as study: judging model outputs is the same muscle as writing {{c1::evals}}.",
-    "back": "Evals are structured judgments of model output. Practice spotting good and bad answers carries straight into Phase 3." },
+    "back": "Evals are structured judgments of model output. Practice spotting good and bad answers carries straight into your first gate: a published eval score." },
   { "id": "wu-fde-025", "phase": "warm-up", "topic": "fde-role", "type": "basic", "difficulty": 1,
     "front": "What's an **integration**?",
     "back": "Code that connects two systems so data or actions flow between them, like pulling loan data from a servicing system into a draws tool. Much FDE work is integrations." },

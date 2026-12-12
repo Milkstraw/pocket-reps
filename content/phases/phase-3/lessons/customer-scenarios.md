@@ -1,13 +1,13 @@
 ---
 id: p5-cust-mock
-phase: phase-5
+phase: phase-3
 topic: customer-scenarios
 title: "The customer-scenario interview"
 minutes: 5
 relatedCards: [p5-cust-002, p5-cust-004, p5-cust-011]
 ---
 
-Many FDE and solutions roles include a role-play: the interviewer plays a customer with a fuzzy request, and you lead the conversation. It's a compressed version of Phase 4's discovery and rollout work.
+Many FDE and solutions roles include a role-play: the interviewer plays a customer with a fuzzy request, and you lead the conversation. It's a compressed version of the discovery and rollout work you've been doing since January.
 
 ## A sample opening
 

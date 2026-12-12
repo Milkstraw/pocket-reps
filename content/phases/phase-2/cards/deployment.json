@@ -50,6 +50,6 @@
     "front": "Ship logs and errors somewhere you can search: a deployed app without {{c1::monitoring}} fails silently until a user complains.",
     "back": "At minimum: request logs, error alerts (an error tracker or the host's log alerts), and an uptime check on `/health`." },
   { "id": "p2-deploy-015", "phase": "phase-2", "topic": "deployment", "type": "basic", "difficulty": 1,
-    "front": "What's Phase 2's real-world gate, and why does it say \"someone else uses weekly\"?",
-    "back": "A deployed web app another person uses every week. Deploying proves you can ship; weekly use proves it solved a real problem. That second part is the FDE job." }
+    "front": "What's the Deploy for others real-world gate, and why does it say \"someone else uses weekly\"?",
+    "back": "A deployed tool another person uses every week, plus timed practical coding done comfortably. Deploying proves you can ship; weekly use proves it solved a real problem. That second part is the FDE job." }
 ]

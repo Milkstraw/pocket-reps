@@ -1,6 +1,6 @@
 ---
 id: p4-adopt-rollout
-phase: phase-4
+phase: phase-1
 topic: adoption-change
 title: "A rollout playbook for a hesitant team"
 minutes: 6
@@ -9,7 +9,7 @@ links:
 relatedCards: [p4-adopt-001, p4-adopt-003, p4-adopt-009]
 ---
 
-The warm-up covered why people resist change. This is the step-by-step version for Phase 4's build block: getting one tool adopted by a group that would rather not.
+Prove it covered why people resist change. This is the step-by-step version: getting one tool adopted by a group that would rather not. Start it early, because the before-and-after numbers take months and they're what your case studies run on.
 
 ## 1. Discovery (1–2 weeks)
 

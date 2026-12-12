@@ -1,13 +1,13 @@
 ---
 id: p4-case-write
-phase: phase-4
+phase: warm-up
 topic: case-studies
 title: "Writing a case study that gets you interviews"
 minutes: 5
 relatedCards: [p4-case-001, p4-case-003, p4-case-005]
 ---
 
-A case study is proof you can do the FDE job: find a real problem, build something, get people to use it, and show what changed. Phase 4 asks for two or three.
+A case study is proof you can do the FDE job: find a real problem, build something, get people to use it, and show what changed. The Search gate asks for two or three, so start collecting before-data now: case studies need months of it.
 
 ## The shape
 

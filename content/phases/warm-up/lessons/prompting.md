@@ -1,6 +1,6 @@
 ---
 id: p3-prompt-brief
-phase: phase-3
+phase: warm-up
 topic: prompting
 title: "Prompting: write a good brief"
 minutes: 5

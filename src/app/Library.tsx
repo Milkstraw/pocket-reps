@@ -34,7 +34,7 @@ export function Library({ onBack, onTopic }: { onBack: () => void; onTopic: (pha
               const n = store.cards.filter((c) => c.phase === p.id && c.topic === t.slug).length
               return (
                 <button key={t.slug} className="btn row" onClick={() => onTopic(p.id, t.slug)}>
-                  <span className="row-title">{t.name}</span>
+                  <span className="row-title">{t.name}{t.optional ? ' · Optional' : ''}</span>
                   <span className="row-meta">{n ? `${n} cards · ${mastery(p.id, t.slug)}% mastered` : 'Coming later'}</span>
                 </button>
               )

@@ -10,7 +10,7 @@ links:
 relatedCards: [p2-http-003, p2-http-006, p2-http-007]
 ---
 
-Every web app you build in Phase 2 is a conversation of HTTP requests and responses. Learn its grammar once and every API starts to look familiar.
+Every tool you deploy for others is a conversation of HTTP requests and responses. Learn its grammar once and every API starts to look familiar.
 
 ## A request
 

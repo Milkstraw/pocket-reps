@@ -1,13 +1,13 @@
 ---
 id: p5-job-plan
-phase: phase-5
+phase: phase-3
 topic: job-search
 title: "Running the FDE job search"
 minutes: 5
 relatedCards: [p5-job-002, p5-job-004, p5-job-011]
 ---
 
-By Phase 5 you have the evidence: a deployed app, an AI system with an eval score, a rollout with real numbers, and case studies. The job search is mostly about putting that evidence in front of the right people, steadily.
+By September 2027 you have the evidence: an AI system with a published eval score, a tool someone else uses, a rollout with real numbers, and case studies. Apply then rather than waiting: demand is high, and early loops teach you what interviewers probe before the second wave in 2028. The job search is mostly about putting that evidence in front of the right people, steadily.
 
 ## Two paths, at the same time
 
@@ -27,7 +27,7 @@ Before targeting competitors, re-read your non-compete and other employment agre
 | Round | What it tests | Prep |
 | --- | --- | --- |
 | Coding | Can you build? | Practice in Python and TypeScript |
-| System design | Judgment at scale | The walkthrough method in this phase |
+| System design | Judgment at scale | The walkthrough method in the System design lesson |
 | Customer scenario | Discovery and communication | Mock sessions with a friend |
 | Project deep dive | Did you really build it? | Know every trade-off in your projects |
 | Behavioral | How you work with people | STAR stories |

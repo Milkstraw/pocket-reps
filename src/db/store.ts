@@ -272,9 +272,15 @@ function setGate(phase: PhaseId, patch: Partial<NonNullable<GameState['gates'][P
   store.game = { ...store.game, gates: { ...store.game.gates, [phase]: { ...gate(phase), ...patch } } }
 }
 
-/** Share of a phase's cards reviewed at least once, 0-100. */
+/** A phase's cards that count toward its boss quiz: every topic except optional ones. */
+export function coreCards(phase: PhaseId) {
+  const optional = new Set(manifest.phases.find((p) => p.id === phase)?.topics.filter((t) => t.optional).map((t) => t.slug))
+  return store.cards.filter((c) => c.phase === phase && !optional.has(c.topic))
+}
+
+/** Share of a phase's core cards reviewed at least once, 0-100. */
 export function phaseSeen(phase: PhaseId) {
-  const cards = store.cards.filter((c) => c.phase === phase)
+  const cards = coreCards(phase)
   return { seen: cards.filter((c) => !isNew(store.states.get(c.id))).length, total: cards.length }
 }
 

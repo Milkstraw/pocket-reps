@@ -1,6 +1,6 @@
 ---
 id: p5-sd-walkthrough
-phase: phase-5
+phase: phase-4
 topic: system-design
 title: "System design: a draw-management walkthrough"
 minutes: 6

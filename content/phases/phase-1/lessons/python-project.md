@@ -9,7 +9,7 @@ links:
 relatedCards: [p1-py-009, p1-py-010, p1-py-012]
 ---
 
-A script works for you, today, on your machine. A project works for someone else, next year, on theirs. The Phase 1 goal is crossing that gap. Here's what changes.
+A script works for you, today, on your machine. A project works for someone else, next year, on theirs. Build depth is about crossing that gap. Here's what changes.
 
 ## Its own environment
 
