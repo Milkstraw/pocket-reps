@@ -1,21 +1,22 @@
 {
   "version": 2,
   "phases": [
-    { "id": "warm-up", "gate": "Eval score published: the DrawDesk-Intake eval set with a tracked score", "name": "Prove it", "dates": "Dec 2026–Jan 2027", "pairing": "caution", "topics": [
+    { "id": "warm-up", "gate": "Eval score published: the DrawDesk-Intake eval set with a tracked score, plus case study 1 drafted with before-data", "name": "Prove it", "dates": "Dec 2026–Jan 2027", "pairing": "caution", "topics": [
+      { "slug": "python", "name": "Python fundamentals" },
+      { "slug": "pytest", "name": "Testing with pytest" },
       { "slug": "llm-fundamentals", "name": "LLM fundamentals" },
       { "slug": "prompting", "name": "Prompting" },
       { "slug": "evals", "name": "Evals" },
       { "slug": "discovery", "name": "Discovery interviews" },
       { "slug": "measuring-impact", "name": "Measuring impact" },
       { "slug": "case-studies", "name": "Case-study writing" },
+      { "slug": "internal-pitch", "name": "Internal pitch and business cases" },
       { "slug": "learning-habits", "name": "Learning habits" },
       { "slug": "fde-role", "name": "What an FDE does" },
       { "slug": "adoption", "name": "Getting people to adopt tools" },
       { "slug": "made-to-stick", "name": "Made to Stick (book)", "optional": true }
     ] },
-    { "id": "phase-1", "gate": "The Draws Calculator in Git with tests and a README, plus the first case study drafted with before-data", "name": "Build depth", "dates": "Feb–Apr 2027", "pairing": "concrete", "topics": [
-      { "slug": "python", "name": "Python fundamentals" },
-      { "slug": "pytest", "name": "Testing with pytest" },
+    { "id": "phase-1", "gate": "DrawDesk-Intake's core rebuilt in Python by hand, with pytest tests and explained line by line without AI, plus a read-only draws MCP server", "name": "Build depth", "dates": "Feb–Apr 2027", "pairing": "concrete", "topics": [
       { "slug": "read-code", "name": "Read this code" },
       { "slug": "sql", "name": "SQL" },
       { "slug": "git", "name": "Git" },
@@ -25,7 +26,7 @@
       { "slug": "agents-mcp", "name": "Agents, tool use, and MCP" },
       { "slug": "adoption-change", "name": "Adoption and change" }
     ] },
-    { "id": "phase-2", "gate": "A deployed tool someone else uses weekly, and timed practical coding done comfortably", "name": "Deploy for others", "dates": "May–Aug 2027", "pairing": "mint", "topics": [
+    { "id": "phase-2", "gate": "A deployed tool someone else uses weekly (the sales team, or a client outside lending), two case studies with before-and-after numbers, and timed practical coding done comfortably", "name": "Deploy for others", "dates": "May–Aug 2027", "pairing": "mint", "topics": [
       { "slug": "practical-coding", "name": "Practical coding" },
       { "slug": "http-apis", "name": "HTTP and REST APIs" },
       { "slug": "deployment", "name": "Deployment" },

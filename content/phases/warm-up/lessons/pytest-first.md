@@ -1,6 +1,6 @@
 ---
 id: p1-test-first
-phase: phase-1
+phase: warm-up
 topic: pytest
 title: Your first pytest tests
 minutes: 4

@@ -1,6 +1,6 @@
 ---
 id: p1-py-money
-phase: phase-1
+phase: warm-up
 topic: python
 title: Money math in Python
 minutes: 4
