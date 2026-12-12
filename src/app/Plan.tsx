@@ -241,7 +241,7 @@ export function Boss({ phase, onDone }: { phase: PhaseId; onDone: (r: ReturnType
         <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={cards.length} aria-valuenow={i}><div style={{ width: `${(i / cards.length) * 100}%` }} /></div>
         <div className="combo">{i + 1}/{cards.length}</div>
       </header>
-      <CardView key={i} card={cards[i]} onGrade={grade} />
+      <CardView key={i} card={cards[i]} onGrade={grade} override={false} />
     </div>
   )
 }

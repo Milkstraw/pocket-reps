@@ -123,7 +123,7 @@ describe('minimum-week mode', () => {
 
 describe('boss quiz', () => {
   const cards = Array.from({ length: 60 }, (_, i): Card =>
-    ({ id: `c${i}`, phase: 'warm-up', topic: 't', type: 'basic', front: 'q', back: 'a', difficulty: ((i % 3) + 1) as 1 | 2 | 3 }))
+    ({ id: `c${i}`, phase: 'warm-up', topic: 't', type: 'type-answer', front: 'q', back: 'a', answer: 'a', difficulty: ((i % 3) + 1) as 1 | 2 | 3 }))
   it('unlocks at 70% of cards seen', () => {
     expect(bossUnlocked(69, 100)).toBe(false)
     expect(bossUnlocked(70, 100)).toBe(true)
@@ -144,6 +144,10 @@ describe('boss quiz', () => {
     }
     expect(counts[3]).toBeGreaterThan(counts[2])
     expect(counts[2]).toBeGreaterThan(counts[1])
+  })
+  it('leaves out self-rated basic cards', () => {
+    const mixed = cards.map((c, k) => ({ ...c, type: k % 2 ? 'basic' : 'cloze' }) as typeof c)
+    expect(bossCards(mixed).every((c) => c.type !== 'basic')).toBe(true)
   })
   it('Gatekeeper and Shipped It per phase', () => {
     const g = { ...newGame(), gates: { 'phase-1': { bossPassed: '2027-03-01', shipped: '2027-03-02' } } }
