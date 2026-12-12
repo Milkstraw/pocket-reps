@@ -215,7 +215,7 @@ Start with about 15, each with a name, icon, and one-line description. Examples:
 
 Each phase has two gates, mirroring the study plan:
 
-1. **Boss quiz (in the app):** 20 cards mixed across all of the phase's topics, weighted toward difficulty 2 and 3. Passing takes 80%. It skips optional topics. It unlocks once 70% of the phase's core (non-optional) cards have been reviewed at least once. Retakes allowed after 24 hours.
+1. **Boss quiz (in the app):** up to 20 app-graded cards (multiple choice, typed answer and cloze; never self-rated basic cards, and no "I was right" override) mixed across the phase's topics, weighted toward difficulty 2 and 3. Passing takes 80%. It skips optional topics. It unlocks once 70% of the phase's core (non-optional) cards have been reviewed at least once. Retakes allowed after 24 hours.
 2. **Real-world gate (checked manually):** the shipped deliverable from the plan, as a checkbox with a short note field:
 
 | Phase | Real-world gate |

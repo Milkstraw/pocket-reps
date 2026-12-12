@@ -91,9 +91,10 @@ export const bossUnlocked = (seen: number, total: number) => total > 0 && (seen 
 export const bossRetakeAt = (gate?: Gate) => (gate?.bossLastAt ?? 0) + rules.boss.retakeHours * 3600_000
 export const bossPassed = (correct: number, total: number) => total > 0 && (correct / total) * 100 >= rules.boss.passPct
 
-/** 20 cards from the phase, weighted toward difficulty 2 and 3 (weighted sampling without replacement). */
+/** Up to 20 app-graded cards from the phase (no self-rated basic cards), weighted toward difficulty 2 and 3 (weighted sampling without replacement). */
 export function bossCards(cards: Card[], rand = Math.random): Card[] {
   return cards
+    .filter((c) => c.type !== 'basic')
     .map((c) => ({ c, key: rand() ** (1 / c.difficulty) }))
     .sort((a, b) => b.key - a.key)
     .slice(0, rules.boss.size)
