@@ -72,12 +72,13 @@ content/
 
 | Phase id | Name | Plan dates | Topics |
 | --- | --- | --- | --- |
-| `warm-up` | Warm-up | Dec 2026 | Learning habits, What an FDE does, Getting people to adopt tools |
-| `phase-1` | Engineering foundations | Jan–Mar 2027 | Shell, Git, Python fundamentals, Testing with pytest, SQL, Debugging and logging |
-| `phase-2` | Real applications | Apr–Jun 2027 | TypeScript, HTTP and REST APIs, FastAPI, Databases and auth, Deployment |
-| `phase-3` | Applied AI and cloud | Jul–Sep 2027 | LLM fundamentals, Prompting, RAG, Agents, tool use, and MCP, Evals, AWS basics |
-| `phase-4` | Do the job before the title | Oct–Dec 2027 | Discovery interviews, Adoption and change, Case-study writing, Measuring impact |
-| `phase-5` | The jump | Jan–Jun 2028 | System design, Customer-scenario interviews, The FDE job search |
+| `warm-up` | Prove it | Dec 2026–Jan 2027 | LLM fundamentals, Prompting, Evals, Discovery interviews, Measuring impact, Case-study writing, Learning habits, What an FDE does, Getting people to adopt tools, Made to Stick (optional) |
+| `phase-1` | Build depth | Feb–Apr 2027 | Python fundamentals, Testing with pytest, Read this code, SQL, Git, Shell, Debugging and logging, RAG, Agents, tool use, and MCP, Adoption and change |
+| `phase-2` | Deploy for others | May–Aug 2027 | Practical coding, HTTP and REST APIs, Deployment; optional: TypeScript, FastAPI, Databases and auth, AWS basics |
+| `phase-3` | Search | Sep–Dec 2027 | The FDE job search, Customer-scenario interviews |
+| `phase-4` | Second wave | 2028 | System design, Practical coding: interview level, Defend your code |
+
+The ids are fixed in code; names, dates, topics and gates live in `content/manifest.json`. A topic marked `"optional": true` is studied like any other but left out of the boss quiz, so it never blocks a phase. A topic slug can appear in two phases (Practical coding and Read this code do), each phase with its own cards. The `phase-5` id is unused.
 
 ### 4.3 Card schema (`cards/*.json`, an array per topic file)
 
@@ -131,8 +132,8 @@ Claude Code writes the starter content as part of the build.
 
 | Phase | Cards per topic | Lessons per topic |
 | --- | --- | --- |
-| Warm-up, Phase 1 | 30–40 | 2 |
-| Phases 2–5 | 15 | 1 |
+| Original starter topics (Learning habits, What an FDE does, Adoption, Made to Stick, Shell, Git, Python, pytest, SQL, Debugging) | 30–40 | 2 |
+| Every other topic | 15 | 1 |
 
 Content rules:
 
@@ -214,17 +215,16 @@ Start with about 15, each with a name, icon, and one-line description. Examples:
 
 Each phase has two gates, mirroring the study plan:
 
-1. **Boss quiz (in the app):** 20 cards mixed across all of the phase's topics, weighted toward difficulty 2 and 3. Passing takes 80%. It unlocks once 70% of the phase's cards have been reviewed at least once. Retakes allowed after 24 hours.
+1. **Boss quiz (in the app):** 20 cards mixed across all of the phase's topics, weighted toward difficulty 2 and 3. Passing takes 80%. It skips optional topics. It unlocks once 70% of the phase's core (non-optional) cards have been reviewed at least once. Retakes allowed after 24 hours.
 2. **Real-world gate (checked manually):** the shipped deliverable from the plan, as a checkbox with a short note field:
 
 | Phase | Real-world gate |
 | --- | --- |
-| Warm-up | Pocket-time swaps 4 days a week for two weeks |
-| Phase 1 | The Draws Calculator in Git with a README and passing tests |
-| Phase 2 | A deployed web app someone else uses weekly |
-| Phase 3 | Email responder in use, with a tracked eval score, on AWS |
-| Phase 4 | Two or three case studies and an updated LinkedIn |
-| Phase 5 | An FDE offer or a new internal title |
+| Prove it | Eval score published: the DrawDesk-Intake eval set with a tracked score |
+| Build depth | The Draws Calculator in Git with tests and a README, plus the first case study drafted with before-data |
+| Deploy for others | A deployed tool someone else uses weekly, and timed practical coding done comfortably |
+| Search | First FDE applications sent, with two or three case studies and an updated LinkedIn |
+| Second wave | An FDE offer or a new internal title |
 
 A phase counts as **cleared** when both gates are done, which earns a full-screen celebration and moves the current phase forward. Later phases are always browsable, so nothing is locked away; "current phase" only decides where new cards come from.
 

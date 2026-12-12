@@ -1,6 +1,6 @@
 ---
 id: p3-aws-map
-phase: phase-3
+phase: phase-2
 topic: aws
 title: "AWS: the six services you'll actually use"
 minutes: 5
@@ -10,7 +10,7 @@ links:
 relatedCards: [p3-aws-002, p3-aws-006, p3-aws-012]
 ---
 
-AWS has hundreds of services. Running the Phase 3 email responder needs about six. Learn those well, and the rest are look-ups.
+AWS has hundreds of services. Running an AI email responder needs about six. AWS is optional here: learn it when a project needs it. Learn those well, and the rest are look-ups.
 
 ## The map
 

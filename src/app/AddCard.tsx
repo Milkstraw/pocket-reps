@@ -47,7 +47,7 @@ export function AddCard({ phase: p0, topic: t0, onBack }: { phase: PhaseId; topi
           <label className="field">
             <span className="label">Phase</span>
             <select value={phase} onChange={(e) => { const p = e.target.value as PhaseId; setPhase(p); setTopic(manifest.phases.find((x) => x.id === p)!.topics[0].slug) }}>
-              {manifest.phases.map((p) => <option key={p.id} value={p.id}>{p.id === 'warm-up' ? 'Warm-up' : p.id.replace('phase-', 'Phase ')}</option>)}
+              {manifest.phases.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
           </label>
           <label className="field">

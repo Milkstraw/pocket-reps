@@ -100,7 +100,7 @@
     "answer": "Write tests that pin down what it does now, then change it",
     "back": "These are **characterization tests**: they capture current behavior so you'll notice if your change alters it unexpectedly." },
   { "id": "p1-test-030", "phase": "phase-1", "topic": "pytest", "type": "basic", "difficulty": 2,
-    "front": "What does the Phase 1 gate require for tests?",
+    "front": "What does the Build depth gate require for tests?",
     "back": "Tests for the money math in the Draws Calculator, passing, runnable by a coworker from the README alone.",
     "source": { "title": "pytest documentation", "url": "https://docs.pytest.org/" } }
 ]

@@ -10,7 +10,7 @@ links:
 relatedCards: [p2-deploy-003, p2-deploy-006, p2-deploy-011]
 ---
 
-An app on your laptop helps one person. Phase 2's gate asks for something harder: a deployed app that **someone else uses every week**. Here's the shortest reliable path.
+An app on your laptop helps one person. The Deploy for others gate asks for something harder: a deployed tool that **someone else uses every week**. Here's the shortest reliable path.
 
 ## Split it the easy way
 
@@ -55,4 +55,4 @@ On every push, run lint, type checks and tests. Merge only when they pass. Then 
 
 ## The part that isn't code
 
-Pick one real person with one annoying weekly task. Maybe someone who looks up draw statuses by hand. Send them the preview link, watch them use it, and fix what confuses them. Their weekly use is your gate.
+Pick one real person with one annoying weekly task. Maybe someone who looks up draw statuses by hand. Send them the preview link, watch them use it, and fix what confuses them. Their weekly use is half your gate.

@@ -25,18 +25,35 @@ describe('content', () => {
   })
 })
 
+// The original starter topics carry the deeper set; topics moved into the first two phases later keep the lighter one.
+const STARTER = ['learning-habits', 'fde-role', 'adoption', 'made-to-stick', 'shell', 'git', 'python', 'pytest', 'sql', 'debugging']
+const slugs = [...new Set(manifest.phases.flatMap((p) => p.topics.map((t) => t.slug)))]
+
 describe('starter content amounts (spec 4.5)', () => {
-  const starter = manifest.phases.filter((p) => p.id === 'warm-up' || p.id === 'phase-1')
-  it.each(starter.flatMap((p) => p.topics.map((t) => [p.id, t.slug])))('%s/%s has 30+ cards and 2+ lessons', (_, slug) => {
+  it.each(STARTER)('%s has 30+ cards and 2+ lessons', (slug) => {
     expect(contentCards.filter((c) => c.topic === slug).length).toBeGreaterThanOrEqual(30)
     expect(contentLessons.filter((l) => l.topic === slug).length).toBeGreaterThanOrEqual(2)
   })
 })
 
-describe('starter content amounts, phases 2-5 (spec 4.5)', () => {
-  const later = manifest.phases.filter((p) => !['warm-up', 'phase-1'].includes(p.id))
-  it.each(later.flatMap((p) => p.topics.map((t) => [p.id, t.slug])))('%s/%s has 15+ cards and 1+ lesson', (_, slug) => {
+describe('content amounts for every other topic (spec 4.5)', () => {
+  it.each(slugs.filter((s) => !STARTER.includes(s)))('%s has 15+ cards and 1+ lesson', (slug) => {
     expect(contentCards.filter((c) => c.topic === slug).length).toBeGreaterThanOrEqual(15)
     expect(contentLessons.filter((l) => l.topic === slug).length).toBeGreaterThanOrEqual(1)
+  })
+})
+
+describe('phases', () => {
+  it.each(manifest.phases.map((p) => [p.id]))('%s has core (non-optional) cards for its boss quiz', (id) => {
+    const core = manifest.phases.find((p) => p.id === id)!.topics.filter((t) => !t.optional).map((t) => t.slug)
+    expect(contentCards.filter((c) => c.phase === id && core.includes(c.topic)).length).toBeGreaterThanOrEqual(20)
+  })
+})
+
+describe('cards fit one phone screen', () => {
+  const size = (c: (typeof contentCards)[number]) => [c.front, c.back, ...(c.choices ?? [])].join('\n')
+  const codeLines = (s: string) => (s.match(/```[\s\S]*?```/g) ?? []).reduce((n, b) => n + b.split('\n').length - 2, 0)
+  it('every card is at most 460 characters and 9 lines of code; longer material goes in a lesson', () => {
+    expect(contentCards.filter((c) => size(c).length > 460 || codeLines(size(c)) > 9).map((c) => c.id)).toEqual([])
   })
 })

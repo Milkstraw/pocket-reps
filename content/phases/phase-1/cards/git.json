@@ -101,7 +101,7 @@
     "back": "`git blame` shows the commit and author for each line. Useful for finding why a line exists, not for blaming people." },
   { "id": "p1-git-029", "phase": "phase-1", "topic": "git", "type": "basic", "difficulty": 1,
     "front": "What should a project's **README** cover so a coworker can run it alone?",
-    "back": "What it does, how to install dependencies, how to configure it (env vars, without real secrets), how to run it, and how to run the tests. That's the Phase 1 gate." },
+    "back": "What it does, how to install dependencies, how to configure it (env vars, without real secrets), how to run it, and how to run the tests. That's what the Build depth gate asks for." },
   { "id": "p1-git-030", "phase": "phase-1", "topic": "git", "type": "basic", "difficulty": 2,
     "front": "Why does putting a working tool under version control help even if you're the only developer?",
     "back": "You can see what changed when something breaks, roll back a bad change, try ideas on branches, and hand it off later. It turns a fragile script into maintainable software.",

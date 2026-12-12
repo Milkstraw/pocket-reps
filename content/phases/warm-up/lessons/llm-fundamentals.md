@@ -1,6 +1,6 @@
 ---
 id: p3-llm-how
-phase: phase-3
+phase: warm-up
 topic: llm-fundamentals
 title: "How LLMs work, just enough to build with them"
 minutes: 5

@@ -1,6 +1,6 @@
 ---
 id: p4-impact-prove
-phase: phase-4
+phase: warm-up
 topic: measuring-impact
 title: "Proving it worked"
 minutes: 5

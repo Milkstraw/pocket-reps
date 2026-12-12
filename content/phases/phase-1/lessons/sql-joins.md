@@ -55,7 +55,7 @@ LEFT JOIN draws d ON d.loan_id = l.id AND d.status = 'funded'
 GROUP BY l.id, l.commitment;
 ```
 
-`COALESCE` turns the empty sum into 0. That one query is a real report you could build in Phase 1.
+`COALESCE` turns the empty sum into 0. That one query is a real report you could build this phase.
 
 ## Check your row counts
 

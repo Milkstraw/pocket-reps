@@ -5,7 +5,7 @@ import { manifest } from '../content/loader'
 import type { PhaseId } from '../content/schema'
 import type { CheckIn, FocusLog } from '../db/db'
 import {
-  checkIns, focusTimer, gate, logFocus, phaseSeen, recordBoss, saveCheckIn, setMinWeek, setShipped, store, todayGoalCards, weekFocus,
+  checkIns, coreCards, focusTimer, gate, logFocus, phaseSeen, recordBoss, saveCheckIn, setMinWeek, setShipped, store, todayGoalCards, weekFocus,
   type GateResult,
 } from '../db/store'
 import { dayKey } from '../game/day'
@@ -225,7 +225,7 @@ export function CheckInScreen({ onBack }: { onBack: () => void }) {
 
 /** Boss quiz: 20 cards from the phase, no scheduling changes, pass at 80%. */
 export function Boss({ phase, onDone }: { phase: PhaseId; onDone: (r: ReturnType<typeof recordBoss> & { phase: PhaseId }) => void }) {
-  const [cards] = useState(() => bossCards(store.cards.filter((c) => c.phase === phase)))
+  const [cards] = useState(() => bossCards(coreCards(phase)))
   const [i, setI] = useState(0)
   const [right, setRight] = useState(0)
   const grade = (g: Grade) => {

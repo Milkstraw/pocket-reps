@@ -116,7 +116,7 @@ export function meetGoal(g: GameState, today: string): GameState {
 type Totals = { reviews: number; lessons: number }
 export type Badge = { id: string; icon: string; name: string; desc: string; test: (g: GameState, t: Totals) => boolean }
 
-const PHASES: [PhaseId, string][] = [['warm-up', 'Warm-up'], ['phase-1', 'Phase 1'], ['phase-2', 'Phase 2'], ['phase-3', 'Phase 3'], ['phase-4', 'Phase 4'], ['phase-5', 'Phase 5']]
+const PHASES: [PhaseId, string][] = [['warm-up', 'Prove it'], ['phase-1', 'Build depth'], ['phase-2', 'Deploy for others'], ['phase-3', 'Search'], ['phase-4', 'Second wave']]
 
 export const badges: Badge[] = [
   { id: 'first-rep', icon: '1', name: 'First Rep', desc: 'Finish your first session.', test: (g) => g.sessions >= 1 },

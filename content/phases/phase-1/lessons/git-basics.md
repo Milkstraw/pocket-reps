@@ -42,4 +42,4 @@ GitHub hosts a copy of your repo called a **remote**, usually named `origin`. `g
 
 ## Why bother when you work alone?
 
-When something breaks, you can see exactly what changed and when. You can try ideas on a branch without risk. And when someone else needs to run your tool, the repo plus a README is the handoff. That's the Phase 1 gate.
+When something breaks, you can see exactly what changed and when. You can try ideas on a branch without risk. And when someone else needs to run your tool, the repo plus a README is the handoff. That's half of the Build depth gate.
