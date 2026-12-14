@@ -1,5 +1,5 @@
 import { manifest } from '../content/loader'
-import { Flame, GoalRing, LevelBar } from '../components/Game'
+import { Flame, GoalMeter, LevelBar } from '../components/Game'
 import { backupDue, checkInDue, daysSinceBackup, dueCount, goalDoneToday, newLeftToday, nextLesson, store, todayGoalCards } from '../db/store'
 import type { SessionKind } from '../srs/queue'
 
@@ -48,8 +48,8 @@ export function Home({ onStart, onLibrary, onBooks, onPlan, onCheckIn, onAdd, on
             </div>
           </div>
           <div className="goal">
-            <GoalRing cards={store.reviewsToday} goal={todayGoalCards()} done={goal} />
             <div className="label">Daily goal</div>
+            <GoalMeter cards={store.reviewsToday} goal={todayGoalCards()} done={goal} />
           </div>
         </div>
       </section>

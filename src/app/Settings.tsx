@@ -5,7 +5,7 @@ import { describe, exportBackup, parseBackup, reset, restore, type Backup } from
 import { daysSinceBackup, saveSettings, setMinWeek, setPhase, store, todayGoalCards, type Settings as S } from '../db/store'
 import { dayKey } from '../game/day'
 import { minWeekOn } from '../game/game'
-import { getTheme, setTheme, type Theme } from '../theme'
+import { getPairing, getTheme, PAIRINGS, setPairing, setTheme, type Theme } from '../theme'
 import { ScreenHead } from './Library'
 
 const GOALS = [5, 10, 15, 20, 30]
@@ -16,6 +16,9 @@ const ago = (d: number | null) => (d == null ? 'Never' : d === 0 ? 'Today' : d =
 export function Settings({ onBack }: { onBack: () => void }) {
   const [, redraw] = useState(0)
   const [theme, setT] = useState(getTheme)
+  const [pairing, setP] = useState(getPairing)
+  const phasePairing = manifest.phases.find((p) => p.id === store.currentPhase)?.pairing ?? 'caution'
+  const pick = (choice: string) => { setPairing(choice, phasePairing); setP(choice) }
   const set = (patch: Partial<S>) => { saveSettings(patch); redraw((n) => n + 1) }
   const s = store.settings
   const minOn = minWeekOn(store.game, dayKey())
@@ -39,7 +42,7 @@ export function Settings({ onBack }: { onBack: () => void }) {
         </label>
         <label className="field">
           <span className="label">Current phase</span>
-          <select value={store.currentPhase} onChange={(e) => { setPhase(e.target.value as PhaseId); redraw((n) => n + 1) }}>
+          <select value={store.currentPhase} onChange={(e) => { setPhase(e.target.value as PhaseId); setPairing(getPairing(), manifest.phases.find((p) => p.id === e.target.value)?.pairing ?? 'caution'); redraw((n) => n + 1) }}>
             {manifest.phases.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
           <span className="row-meta">New cards come from this phase first. Clearing a phase moves it forward on its own.</span>
@@ -59,6 +62,20 @@ export function Settings({ onBack }: { onBack: () => void }) {
                 {t === 'system' ? 'Match phone' : t[0].toUpperCase() + t.slice(1)}
               </button>
             ))}
+          </div>
+        </div>
+        <div className="field">
+          <span className="label" id="pairing-label">Colors</span>
+          <div className="swatches" role="radiogroup" aria-labelledby="pairing-label">
+            {[{ id: 'phase', name: `Match phase · ${PAIRINGS.find((x) => x.id === phasePairing)?.name ?? phasePairing}` }, ...PAIRINGS].map((x) => {
+              const sw = PAIRINGS.find((y) => y.id === (x.id === 'phase' ? phasePairing : x.id))
+              return (
+                <button key={x.id} type="button" role="radio" aria-checked={pairing === x.id} className={`btn swatch ${x.id === 'phase' ? 'swatch-phase' : ''}`} onClick={() => pick(x.id)}>
+                  {sw && <span className="chips" aria-hidden="true"><i style={{ background: sw.primary }} /><i style={{ background: sw.hero }} /></span>}
+                  {x.name}
+                </button>
+              )
+            })}
           </div>
         </div>
         <label className="toggle">

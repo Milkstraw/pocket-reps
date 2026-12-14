@@ -27,12 +27,13 @@ export function Flame({ lit }: { lit: boolean }) {
   )
 }
 
-/** Daily goal: cards toward the goal, or done if a lesson was read. */
-export function GoalRing({ cards, goal, done }: { cards: number; goal: number; done: boolean }) {
-  const pct = done ? 100 : Math.min(100, (cards / goal) * 100)
+/** Daily goal: cards toward the goal, or done if a lesson was read. Ten square segments, whatever the goal size. */
+export function GoalMeter({ cards, goal, done }: { cards: number; goal: number; done: boolean }) {
+  const on = done ? 10 : Math.min(10, Math.floor((cards / goal) * 10))
   return (
-    <div className="ring" style={{ '--pct': `${pct}%` } as React.CSSProperties} role="img" aria-label={done ? 'Daily goal met' : `${cards} of ${goal} cards toward today's goal`}>
-      <span>{done ? 'DONE' : `${Math.min(cards, goal)}/${goal}`}</span>
+    <div role="img" aria-label={done ? 'Daily goal met' : `${cards} of ${goal} cards toward today's goal`}>
+      <div className="meter-text" aria-hidden="true">{done ? 'Done' : `${Math.min(cards, goal)} / ${goal}`}</div>
+      <div className="meter" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} className={i < on ? 'on' : ''} />)}</div>
     </div>
   )
 }
@@ -46,7 +47,7 @@ export function BadgeRow({ b }: { b: Badge }) {
   )
 }
 
-const BITS = ['var(--hit)', 'var(--ok)', 'var(--text)', 'var(--surface)']
+const BITS = ['var(--hero)', 'var(--ok)', 'var(--primary)', 'var(--surface)']
 /** A small confetti burst for level-ups, badges and cleared phases. Skipped under reduced motion; never blocks taps. */
 export function Confetti() {
   useEffect(() => { sound('win'); haptic() }, [])

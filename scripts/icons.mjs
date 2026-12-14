@@ -1,16 +1,17 @@
-// Draws the app icon (yellow ground, white block with ink border and hard shadow,
-// flame square) as PNGs using only node stdlib. Run: npm run icons
+// Draws the app icon (warm canvas, white block with ink border and hard shadow,
+// yellow square with an ink edge) as PNGs using only node stdlib. Run: npm run icons
 import { writeFileSync } from 'node:fs'
 import { deflateSync } from 'node:zlib'
 
-const C = { ground: [0xff, 0xd8, 0x4d], ink: [0x11, 0x11, 0x11], paper: [0xff, 0xff, 0xff], flame: [0xff, 0x5a, 0x36] }
+const C = { ground: [0xf7, 0xf4, 0xee], ink: [0x1a, 0x1a, 0x1a], paper: [0xff, 0xff, 0xff], yellow: [0xff, 0xd8, 0x4d] }
 // Shapes in a 64-unit grid, painted in order (same as favicon.svg)
 const shapes = [
   [0, 0, 64, 64, C.ground],
   [18, 18, 34, 34, C.ink], // shadow
   [10, 10, 38, 38, C.ink], // border
   [14, 14, 30, 30, C.paper],
-  [21, 21, 16, 16, C.flame],
+  [19, 19, 20, 20, C.ink],
+  [21, 21, 16, 16, C.yellow],
 ]
 
 function png(size) {

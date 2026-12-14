@@ -12,6 +12,7 @@ import { Progress } from './Progress'
 import { Settings } from './Settings'
 import { Session, type SessionResult } from './Session'
 import { Summary } from './Summary'
+import { pairingFor } from '../theme'
 
 type Screen =
   | { name: 'home' } | { name: 'session'; kind: SessionKind } | { name: 'summary'; r: SessionResult } | { name: 'library' }
@@ -23,7 +24,7 @@ type Screen =
 export function App() {
   const [screen, setScreen] = useState<Screen>({ name: 'home' })
   const home = () => setScreen({ name: 'home' })
-  const pairing = manifest.phases.find((p) => p.id === store.currentPhase)?.pairing ?? 'caution'
+  const pairing = pairingFor(manifest.phases.find((p) => p.id === store.currentPhase)?.pairing ?? 'caution')
 
   useEffect(() => { document.documentElement.dataset.pairing = pairing }, [pairing])
   useEffect(() => { window.scrollTo(0, 0) }, [screen])
